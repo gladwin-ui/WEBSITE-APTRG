@@ -22,39 +22,39 @@ class MemberSeeder extends Seeder
 
         // Level 1: Kapten
         $kapten = Member::create([
-            'name' => 'Patar Idaon Situmorang',
+            'name' => 'Naufal Fadhilah Halimawan',
             'position' => 'Kapten',
             'level' => 1,
             'parent_id' => null,
             'division_id' => null,
-            'study_program' => 'S1 Teknik Telekomunikasi',
-            'batch' => '2023',
-            'photo_path' => 'images/avatar-placeholder.svg',
+            'study_program' => 'S1 Teknik Elektro',
+            'batch' => '2024',
+            'photo_path' => 'images/pengurus/naufal.webp',
             'order' => 1,
         ]);
 
         // Level 2: Wakil Internal & Eksternal
         $wakilInternal = Member::create([
-            'name' => 'Richo Alifian Nokie',
+            'name' => 'Hosea Fransiskus Sinambela',
             'position' => 'Wakil Internal',
             'level' => 2,
             'parent_id' => $kapten->id,
             'division_id' => null,
-            'study_program' => 'S1 Teknik Telekomunikasi',
-            'batch' => '2023',
-            'photo_path' => 'images/avatar-placeholder.svg',
+            'study_program' => 'S1 Teknik Elektro',
+            'batch' => '2024',
+            'photo_path' => 'images/pengurus/hosea.webp',
             'order' => 1,
         ]);
 
         $wakilEksternal = Member::create([
-            'name' => 'Rega Arzula Akbar',
+            'name' => 'Aditya Muhammad Iqbal',
             'position' => 'Wakil Eksternal',
             'level' => 2,
             'parent_id' => $kapten->id,
             'division_id' => null,
-            'study_program' => 'S1 Teknik Elektro',
-            'batch' => '2023',
-            'photo_path' => 'images/avatar-placeholder.svg',
+            'study_program' => 'S1 Teknik Telekomunikasi',
+            'batch' => '2024',
+            'photo_path' => 'images/pengurus/aditya.webp',
             'order' => 2,
         ]);
 
@@ -112,7 +112,7 @@ class MemberSeeder extends Seeder
             'name' => 'Alfian Maulana Surya Prastowo',
             'position' => 'Koordinator Divisi Mekanik',
             'level' => 4,
-            'parent_id' => $wakilEksternal->id,
+            'parent_id' => $kapten->id, // Koordinator langsung di bawah Kapten
             'division_id' => $divMekanik?->id,
             'study_program' => 'S1 Teknik Elektro',
             'batch' => '2023',
@@ -124,7 +124,7 @@ class MemberSeeder extends Seeder
             'name' => 'Aldora Rian Perdana',
             'position' => 'Koordinator Divisi Sistem',
             'level' => 4,
-            'parent_id' => $wakilEksternal->id,
+            'parent_id' => $kapten->id, // Koordinator langsung di bawah Kapten
             'division_id' => $divSistem?->id,
             'study_program' => 'S1 Teknik Telekomunikasi',
             'batch' => '2023',
@@ -136,7 +136,7 @@ class MemberSeeder extends Seeder
             'name' => 'Azky Fadhel Ahmad',
             'position' => 'Koordinator Divisi Ground Control Station',
             'level' => 4,
-            'parent_id' => $wakilEksternal->id,
+            'parent_id' => $kapten->id, // Koordinator langsung di bawah Kapten
             'division_id' => $divGcs?->id,
             'study_program' => 'S1 Teknik Telekomunikasi',
             'batch' => '2023',
@@ -148,7 +148,7 @@ class MemberSeeder extends Seeder
             'name' => 'Darvesh Gladwin Musyaffa',
             'position' => 'Koordinator Divisi Non-Technical',
             'level' => 4,
-            'parent_id' => $wakilEksternal->id,
+            'parent_id' => $kapten->id, // Koordinator langsung di bawah Kapten
             'division_id' => $divNonTech?->id,
             'study_program' => 'S1 Sistem Informasi',
             'batch' => '2023',

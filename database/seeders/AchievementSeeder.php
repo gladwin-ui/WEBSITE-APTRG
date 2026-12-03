@@ -12,7 +12,6 @@ class AchievementSeeder extends Seeder
     {
         $frigate = CompetitionTeam::where('slug', 'frigate')->first();
         $bangau  = CompetitionTeam::where('slug', 'bangau')->first();
-        $raven   = CompetitionTeam::where('slug', 'raven')->first();
         $strix   = CompetitionTeam::where('slug', 'strix')->first();
         $avalerion = CompetitionTeam::where('slug', 'avalerion')->first();
 
@@ -44,7 +43,7 @@ class AchievementSeeder extends Seeder
                 'rank' => 'Juara 3',
                 'category' => 'Divisi VTOL Kelas Non Water-Based Fire Extinguisher',
                 'level' => 'Nasional',
-                'competition_team_id' => $raven?->id,
+                'competition_team_id' => null,
                 'description' => 'Keberhasilan misi pick and drop serta manuver otonom di dalam ruangan berhalangan.',
             ],
             [
@@ -124,7 +123,7 @@ class AchievementSeeder extends Seeder
                 'rank' => 'Juara 3',
                 'category' => 'Divisi VTOL Autonomous',
                 'level' => 'Nasional',
-                'competition_team_id' => $raven?->id,
+                'competition_team_id' => null,
                 'description' => 'Prestasi wahana vertikal otonom dalam penyelesaian misi presisi.',
             ],
         ];

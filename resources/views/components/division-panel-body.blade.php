@@ -11,7 +11,7 @@
 <div class="relative h-full w-full overflow-hidden">
     {{-- FOTO LATAR --}}
     @if ($img)
-        <img src="{{ asset($img) }}" alt="" aria-hidden="true"
+        <img loading="lazy" decoding="async" src="{{ asset($img) }}" alt="" aria-hidden="true"
              class="absolute inset-0 h-full w-full object-cover">
     @endif
 
@@ -22,10 +22,9 @@
     {{-- KONTEN: ikon/nomor di atas, SEMUA teks menyatu di bawah --}}
     <div class="relative flex h-full flex-col p-6 text-white md:p-8">
 
-        {{-- ATAS: hanya ikon + nomor (hanya tampil di desktop) --}}
-        <div class="hidden md:flex items-start justify-between">
+        {{-- ATAS: ikon (hanya tampil di desktop) --}}
+        <div class="hidden md:flex items-start">
             <x-division-icon :name="$division->icon" class="h-8 w-8" />
-            <span class="text-4xl font-bold leading-none md:text-5xl">{{ str_pad($division->order, 2, '0', STR_PAD_LEFT) }}</span>
         </div>
 
         {{-- BAWAH: judul + deskripsi + tanggung jawab + koordinator (SATU blok) --}}

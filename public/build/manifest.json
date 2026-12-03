@@ -1,0 +1,26 @@
+{
+  "node_modules/lenis/dist/lenis.mjs": {
+    "file": "assets/lenis-gsV_eCs-.js",
+    "name": "lenis",
+    "src": "node_modules/lenis/dist/lenis.mjs",
+    "isDynamicEntry": true
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-Dh2ug0ov.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-TQsz4Fcg.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "node_modules/lenis/dist/lenis.mjs"
+    ]
+  }
+}

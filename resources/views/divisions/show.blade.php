@@ -2,17 +2,17 @@
 
 {{-- ============ 1. HERO BANNER ============ --}}
 <section class="relative">
-    <div class="relative h-64 w-full overflow-hidden md:h-80">
+    <div class="relative w-full overflow-hidden md:h-80">
         {{-- Foto banner divisi (fallback placeholder bila kosong) --}}
-        <img src="{{ $division->image_path ? asset($division->image_path) : asset('images/bg-hero-1.webp') }}"
+        <img decoding="async" src="{{ $division->image_path ? asset($division->image_path) : asset('images/bg-hero-1.webp') }}"
              alt="Dokumentasi {{ $division->name }}"
              fetchpriority="high"
-             class="h-full w-full object-cover object-[50%_40%]">
+             class="absolute inset-0 h-full w-full object-cover object-[50%_40%]">
         {{-- Overlay SOLID (bukan gradient) --}}
         <div class="absolute inset-0" style="background-color: rgba(15,20,30,0.6);"></div>
 
         {{-- Konten hero rata kiri --}}
-        <div class="absolute inset-0 flex items-center">
+        <div class="relative flex items-center pt-8 pb-24 md:absolute md:inset-0 md:p-0">
             <div class="mx-auto w-full max-w-6xl px-6">
                 <a href="{{ route('divisions.index') }}"
                    class="reveal reveal-left mb-3 inline-flex items-center gap-1.5 text-xs font-medium tracking-wide text-white/80 hover:text-white">
@@ -21,7 +21,7 @@
                 </a>
                 <div class="reveal reveal-left d-1 mb-3">
                     <span class="inline-block rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">
-                        {{ str_pad($division->order, 2, '0', STR_PAD_LEFT) }} · Divisi Internal
+                        Divisi Internal
                     </span>
                 </div>
                 <h1 class="reveal reveal-left d-2 text-3xl font-bold text-white md:text-4xl">{{ $division->name }}</h1>
@@ -39,7 +39,7 @@
         <div class="flex flex-col items-center gap-6 text-center md:flex-row md:items-center md:text-left">
             {{-- FOTO BESAR (bintang halaman) --}}
             <div class="reveal reveal-zoom shrink-0">
-                <img src="{{ $coordinator->photo_path ? asset($coordinator->photo_path) : asset('images/avatar-placeholder.svg') }}"
+                <img loading="lazy" decoding="async" src="{{ $coordinator->photo_path ? asset($coordinator->photo_path) : asset('images/avatar-placeholder.svg') }}"
                      alt="{{ $coordinator->name }}"
                      class="h-32 w-32 rounded-full border-4 border-primary object-cover object-center md:h-40 md:w-40 shadow-md">
             </div>
@@ -131,7 +131,7 @@
     <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
         {{-- Foto utama besar (2 kolom) --}}
         <div class="reveal reveal-left d-1 group relative overflow-hidden rounded-xl md:col-span-2 border border-line bg-canvas">
-            <img src="{{ $division->image_path ? asset($division->image_path) : asset('images/bg-hero-1.webp') }}" alt="Dokumentasi utama {{ $division->name }}"
+            <img loading="lazy" decoding="async" src="{{ $division->image_path ? asset($division->image_path) : asset('images/bg-hero-1.webp') }}" alt="Dokumentasi utama {{ $division->name }}"
                  loading="lazy" decoding="async"
                  class="h-72 w-full object-cover transition group-hover:scale-105">
             <div class="absolute inset-x-0 bottom-0 p-4" style="background-color: rgba(15,20,30,0.55);">

@@ -1,0 +1,29 @@
+# Rahasia & konfigurasi lokal — JANGAN ikut ter-upload
+.env
+.env.*
+!.env.example
+auth.json
+
+# Dipasang ulang di server (composer) / tidak dibutuhkan di produksi
+/vendor
+/node_modules
+/tests
+/public/hot
+/public/storage
+/storage/logs/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/framework/cache/data/*
+
+# File kerja lokal
+/bg tim lomba.png
+/ASSET
+/ASSET LOGO
+*PROMPT*.md
+*.exe
+*.log
+.phpunit.result.cache
+/.idea
+/.vscode
+/.claude
+/graphify-out

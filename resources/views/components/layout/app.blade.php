@@ -4,23 +4,25 @@
 @endphp
 
 <!DOCTYPE html>
-<html lang="id" class="no-js scroll-smooth">
+<html lang="id" class="no-js">
 <head>
     <script>document.documentElement.classList.remove('no-js');</script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
     <title>{{ $title ? $title . ' | APTRG Telkom University' : 'APTRG Telkom University — Fight Together, Win Together' }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-aptrg.svg') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+    @stack('head')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @if ($isFullpage && request()->routeIs('home'))
-        <link rel="preload" as="video" href="{{ route('media.stream', 'aptrg-hero.mp4') }}" type="video/mp4">
-    @endif
     <style>
         [x-cloak] { display: none !important; }
     </style>
 </head>
 <body class="{{ $isFullpage ? 'bg-canvas text-ink font-sans antialiased overflow-x-hidden' : 'min-h-screen flex flex-col bg-canvas text-ink font-sans antialiased' }}">
-    <x-layout.navbar :fullpage="$isFullpage" />
+    <x-layout.navbar />
 
     @if ($isFullpage)
         {{ $slot }}
@@ -30,6 +32,15 @@
         </main>
         <x-layout.footer />
     @endif
+
+    {{-- Tombol kembali ke atas: muncul setelah scroll jauh (terutama membantu di HP) --}}
+    <button type="button" x-data="{ show: false }" @scroll.window.throttle.150ms="show = window.scrollY > 900"
+            x-show="show" x-cloak x-transition.opacity.duration.200ms
+            @click="window.lenis ? window.lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: 'smooth' })"
+            aria-label="Kembali ke atas"
+            class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-primary text-white shadow-lg shadow-black/30 transition-transform active:scale-90">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/></svg>
+    </button>
 
     @stack('scripts')
 </body>

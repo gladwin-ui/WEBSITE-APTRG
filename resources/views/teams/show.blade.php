@@ -1,24 +1,19 @@
 <x-layout.app :title="$team->team_name">
-    <!-- BREADCRUMB & HEADER -->
-    <section class="bg-surface border-b border-line py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav class="text-xs font-semibold uppercase tracking-wider text-body mb-3">
-                <a href="{{ route('teams.index') }}" class="hover:text-primary">Tim Lomba</a> &bull; <span>{{ $team->team_name }}</span>
-            </nav>
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex items-center space-x-4">
-                    <img src="{{ asset($team->logo_path) }}" alt="{{ $team->team_name }}" class="w-16 h-16 rounded object-contain">
-                    <div>
-                        <h1 class="text-3xl sm:text-4xl font-extrabold text-ink">{{ $team->team_name }}</h1>
-                        <p class="text-sm font-bold text-primary uppercase mt-1">{{ $team->krti_division }} ({{ $team->krti_code }})</p>
-                    </div>
-                </div>
-                <div>
-                    <x-badge color="red">{{ $team->aircraft_type }}</x-badge>
-                </div>
-            </div>
+    <!-- HEADER: banner foto, seragam dengan halaman lain -->
+    <x-page-hero :eyebrow="'Tim Lomba · ' . $team->krti_division" :title="$team->team_name"
+                 :subtitle="$team->tagline ? '“' . $team->tagline . '”' : null"
+                 image="images/bg-tim-lomba.webp">
+        <div class="flex flex-wrap items-center gap-3">
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/25 backdrop-blur shadow-lg">
+                <img decoding="async" src="{{ asset($team->logo_path) }}" alt="Logo {{ $team->team_name }}" class="h-11 w-11 object-contain">
+            </span>
+            <span class="rounded-full bg-primary px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white">{{ $team->krti_division }} ({{ $team->krti_code }})</span>
+            @if ($team->aircraft_type)
+                <span class="rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur">{{ $team->aircraft_type }}</span>
+            @endif
+            <a href="{{ route('teams.index') }}" class="ml-auto text-sm font-semibold text-white/80 hover:text-white">&larr; Semua Tim</a>
         </div>
-    </section>
+    </x-page-hero>
 
     <!-- MAIN DETAIL SECTION -->
     <section class="py-16 bg-canvas border-b border-line">
@@ -84,7 +79,7 @@
 
                     <!-- Placeholder UAV Image -->
                     <x-card class="p-4 text-center">
-                        <img src="{{ asset($team->image_path ?: 'images/placeholder-uav.svg') }}"
+                        <img loading="lazy" decoding="async" src="{{ asset($team->image_path ?: 'images/placeholder-uav.svg') }}"
                              alt="{{ $team->team_name }} Aircraft"
                              loading="lazy" decoding="async"
                              class="w-full rounded">

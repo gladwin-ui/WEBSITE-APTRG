@@ -1,5 +1,10 @@
 import Alpine from 'alpinejs';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+// HP: bilah alamat yang muncul/hilang tidak memicu hitung ulang semua ScrollTrigger (penyebab patah-patah)
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 // Menonaktifkan GSAP lag smoothing untuk mencegah efek fast-forward/catch-up saat tab kembali aktif
 gsap.ticker.lagSmoothing(0);
@@ -8,25 +13,104 @@ window.Alpine = Alpine;
 
 Alpine.start();
 
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Perangkat ber-mouse & layar lebar mendapat efek penuh; HP/tablet sentuh mendapat versi ringan
+const isDesktop = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)').matches;
+const saveData = navigator.connection?.saveData === true || /(^|-)2g$/.test(navigator.connection?.effectiveType || '');
+const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ============ SMOOTH SCROLL (Lenis) — tidak dipakai di halaman scene GSAP fullscreen ============ */
+/* Di HP scroll bawaan sudah halus & lebih hemat baterai, jadi Lenis hanya diunduh untuk desktop */
+async function initSmoothScroll() {
+    if (reduceMotion || !isDesktop || document.querySelector('.tc-scene')) return;
+
+    const { default: Lenis } = await import('lenis');
+    const lenis = new Lenis({ lerp: 0.12, anchors: { offset: -80 } });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    window.lenis = lenis;
+}
+
+/* ============ EFEK GERAK BERBASIS SCROLL ============ */
+function initMotion() {
+    if (reduceMotion) return;
+
+    // Judul per kata: <h1 data-split> — kata-kata naik bergantian saat terlihat
+    document.querySelectorAll('[data-split]').forEach((el) => {
+        const words = el.textContent.trim().split(/\s+/);
+        el.setAttribute('aria-label', el.textContent.trim());
+        el.innerHTML = words.map((w) => `<span class="split-word" aria-hidden="true"><span>${esc(w)}</span></span>`).join(' ');
+        gsap.from(el.querySelectorAll('.split-word > span'), {
+            yPercent: 110, rotate: 4, duration: 1.1, ease: 'expo.out', stagger: 0.06,
+            delay: Number(el.dataset.split) || 0,
+            scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        });
+    });
+
+    // Efek "scrub" di bawah ini menghitung ulang tiap frame scroll — hanya untuk desktop
+    if (!isDesktop) return;
+
+    // Highlight kata mengikuti scroll: <p data-highlight> — kata redup menjadi terang
+    document.querySelectorAll('[data-highlight]').forEach((el) => {
+        const words = el.textContent.trim().split(/\s+/);
+        el.innerHTML = words.map((w) => `<span class="hl-word">${esc(w)}</span>`).join(' ');
+        gsap.fromTo(el.querySelectorAll('.hl-word'), { opacity: 0.18 }, {
+            opacity: 1, stagger: 0.05, ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true },
+        });
+    });
+
+    // Parallax: <img data-parallax="15"> bergeser yPercent sepanjang section
+    document.querySelectorAll('[data-parallax]').forEach((el) => {
+        const amount = Number(el.dataset.parallax) || 12;
+        gsap.fromTo(el, { yPercent: -amount }, {
+            yPercent: amount, ease: 'none',
+            scrollTrigger: { trigger: el.closest('section') || el, start: 'top bottom', end: 'bottom top', scrub: true },
+        });
+    });
+
+    // Konten hero memudar & naik saat di-scroll keluar
+    document.querySelectorAll('[data-hero-fade]').forEach((el) => {
+        gsap.to(el, {
+            yPercent: -25, opacity: 0, ease: 'none',
+            scrollTrigger: { trigger: el.closest('section'), start: 'top top', end: 'bottom top', scrub: true },
+        });
+    });
+
+    // Media hero membesar pelan saat di-scroll
+    document.querySelectorAll('[data-hero-zoom]').forEach((el) => {
+        gsap.to(el, {
+            scale: 1.15, ease: 'none',
+            scrollTrigger: { trigger: el.closest('section'), start: 'top top', end: 'bottom top', scrub: true },
+        });
+    });
+
+    // Teks berjalan horizontal mengikuti scroll: <div data-scroll-x="-20">
+    document.querySelectorAll('[data-scroll-x]').forEach((el) => {
+        gsap.fromTo(el, { xPercent: 0 }, {
+            xPercent: Number(el.dataset.scrollX) || -20, ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true },
+        });
+    });
+}
+
 function initScrollReveal() {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const reveals = document.querySelectorAll('.reveal');
 
-    // --- Reveal on scroll ---
-    if (reduce) {
+    // --- Reveal on scroll (sekali saja, agar tidak berkedip saat scroll balik) ---
+    if (reduceMotion) {
         reveals.forEach((el) => el.classList.add('is-visible'));
     } else {
         const revObs = new IntersectionObserver((entries) => {
             entries.forEach((e) => {
                 if (e.isIntersecting) {
                     e.target.classList.add('is-visible');
-                } else {
-                    e.target.classList.remove('is-visible');
+                    revObs.unobserve(e.target);
                 }
             });
         }, {
-            threshold: 0.05,
-            rootMargin: '0px 0px 0px 0px'
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
         });
         reveals.forEach((el) => revObs.observe(el));
     }
@@ -49,7 +133,55 @@ function initScrollReveal() {
     }
 }
 
-document.addEventListener('DOMContentLoaded', initScrollReveal);
+/* ============ VIDEO LATAR: <video data-src> ============
+   Video hanya diunduh di desktop tanpa mode hemat data; HP cukup menampilkan poster (hemat kuota).
+   Saat tidak terlihat, video dijeda agar tidak membebani CPU/GPU. */
+function initBackgroundVideos() {
+    const videos = document.querySelectorAll('video[data-src]');
+    if (!videos.length || !isDesktop || saveData || reduceMotion) return;
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+            const v = e.target;
+            if (!e.isIntersecting) { v.pause(); return; }
+            if (!v.src) v.src = v.dataset.src;
+            v.play().catch(() => {});
+        });
+    });
+    videos.forEach((v) => obs.observe(v));
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    initBackgroundVideos();
+    initSmoothScroll();
+    initScrollReveal();
+    initMotion();
+});
+
+/* ============ COUNT-UP: angka naik saat terlihat, <span data-count="11">11</span> ============ */
+function initCountUp() {
+    const els = document.querySelectorAll('[data-count]');
+    if (!els.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            obs.unobserve(e.target);
+            const target = Number(e.target.dataset.count) || 0;
+            const counter = { v: 0 };
+            gsap.to(counter, {
+                v: target,
+                duration: 1.6,
+                ease: 'power2.out',
+                onUpdate: () => { e.target.textContent = Math.round(counter.v); },
+            });
+        });
+    }, { threshold: 0.4 });
+
+    // Teks awal tetap angka final (untuk no-JS); setel ke 0 sebelum dianimasikan
+    els.forEach((el) => { el.textContent = '0'; obs.observe(el); });
+}
+
+document.addEventListener('DOMContentLoaded', initCountUp);
 
 /* ============ TIMED CARDS (GSAP, klik-saja) — dipakai halaman Divisi ============ */
 function initTimedCards() {

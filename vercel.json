@@ -1,0 +1,59 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "framework": null,
+    "installCommand": "echo 'npm install dilewati: aset Vite sudah dibangun di public/build'",
+    "buildCommand": "echo 'npm run build dilewati: aset Vite sudah dibangun di public/build'",
+    "outputDirectory": "public",
+    "functions": {
+        "api/index.php": {
+            "runtime": "vercel-php@0.7.4",
+            "excludeFiles": "{node_modules/**,public/images/**,public/videos/**,tests/**,storage/logs/**}"
+        }
+    },
+    "routes": [
+        {
+            "src": "/build/(.*)",
+            "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
+            "continue": true
+        },
+        {
+            "src": "/(images|videos)/(.*)",
+            "headers": { "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400" },
+            "continue": true
+        },
+        {
+            "src": "/(.*)",
+            "headers": {
+                "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+                "X-Content-Type-Options": "nosniff",
+                "X-Frame-Options": "DENY",
+                "Referrer-Policy": "strict-origin-when-cross-origin",
+                "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+                "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+            },
+            "continue": true
+        },
+        { "src": "/(index\\.php|\\.htaccess)", "dest": "/api/index.php" },
+        { "handle": "filesystem" },
+        { "src": "/(.*)", "dest": "/api/index.php" }
+    ],
+    "env": {
+        "APP_NAME": "APTRG",
+        "APP_ENV": "production",
+        "APP_DEBUG": "false",
+        "APP_LOCALE": "id",
+        "LOG_CHANNEL": "stderr",
+        "LOG_LEVEL": "warning",
+        "DB_CONNECTION": "sqlite",
+        "SESSION_DRIVER": "cookie",
+        "SESSION_SECURE_COOKIE": "true",
+        "CACHE_STORE": "array",
+        "QUEUE_CONNECTION": "sync",
+        "VIEW_COMPILED_PATH": "/tmp/views",
+        "APP_CONFIG_CACHE": "/tmp/config.php",
+        "APP_EVENTS_CACHE": "/tmp/events.php",
+        "APP_PACKAGES_CACHE": "/tmp/packages.php",
+        "APP_ROUTES_CACHE": "/tmp/routes.php",
+        "APP_SERVICES_CACHE": "/tmp/services.php"
+    }
+}

@@ -1,5 +1,10 @@
 <x-layout.app title="Divisi Laboratorium">
 
+{{-- Oswald hanya dipakai scene kartu desktop; HP tidak mengunduhnya --}}
+@push('head')
+    <link rel="stylesheet" media="(min-width: 768px)" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap">
+@endpush
+
 {{-- ====== DESKTOP: TIMED CARDS (GSAP, klik-saja) ====== --}}
 <div class="tc-scene">
     <div id="demo"></div>
@@ -35,7 +40,7 @@
     <h1 class="mb-6 text-2xl font-bold text-white">Divisi Laboratorium</h1>
     <div class="space-y-4">
         @foreach ($divisions as $d)
-            <a href="{{ route('divisions.show', $d->slug) }}" class="relative block h-56 overflow-hidden rounded-xl">
+            <a href="{{ route('divisions.show', $d->slug) }}" class="tap relative block h-56 overflow-hidden rounded-xl">
                 <img src="{{ $divisionsData[$loop->index]['image'] }}" alt="{{ $d->name }}" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
                 <div class="absolute inset-0" style="background-color: rgba(15,20,30,0.55);"></div>
                 <div class="relative flex h-full flex-col justify-end p-4 text-white">

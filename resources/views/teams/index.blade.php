@@ -1,97 +1,86 @@
 <x-layout.app title="Tim Lomba">
 
-{{-- Outermost wrapper untuk seluruh konten halaman (header + akordion) agar berbagi background yang sama --}}
-<div class="relative w-full text-white bg-black border-b border-line" style="background-image: url('{{ asset('images/bg-tim-lomba.webp') }}'); background-size: cover; background-position: center;">
-    {{-- Overlay/Layer agar seluruh halaman di bawah navbar sedikit gelap --}}
-    <div class="absolute inset-0 z-0" style="background-color: rgba(15,20,30,0.75);"></div>
+<x-page-hero :eyebrow="$teams->count() . ' Tim · KRTI & TEKNOFEST'" title="Tim Lomba APTRG"
+             subtitle="Wahana terbang otonom yang mewakili Telkom University. Arahkan atau klik untuk menjelajahi tiap tim."
+             image="images/bg-tim-lomba.webp" />
 
-    <div class="relative z-10 w-full flex flex-col pt-8 pb-12">
-        {{-- Header / Intro Section (polos tetapi teks putih di atas background gelap) --}}
-        <div class="mx-auto max-w-6xl px-6 w-full pt-8 pb-4">
-            <div class="max-w-2xl">
-                <h1 class="reveal reveal-left text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-                    Tim Lomba APTRG
-                </h1>
-                <div class="reveal reveal-left d-1 h-1 w-20 bg-primary mt-3"></div>
-                <p class="reveal reveal-left d-2 mt-4 text-xs sm:text-sm text-white/80 leading-relaxed">
-                    Lima tim wahana terbang otonom yang mewakili Telkom University pada kompetisi nasional dan internasional seperti KRTI dan TEKNOFEST. Arahkan atau klik untuk menjelajahi tiap tim.
-                </p>
-            </div>
+<section class="relative overflow-hidden bg-canvas text-white">
+    <x-light-decor />
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+
+        {{-- ============ DESKTOP: AKORDION HORIZONTAL (md ke atas) ============ --}}
+        <div x-data="{ active: 0 }" x-cloak
+             class="reveal reveal-up hidden gap-3 md:flex w-full"
+             style="height: 74vh; min-height: 560px;">
+            @foreach ($teams as $team)
+                @php $i = $loop->index; @endphp
+                <div @mouseenter="active = {{ $i }}" @click="active = {{ $i }}" @focusin="active = {{ $i }}"
+                     :style="{ flexGrow: active === {{ $i }} ? 7 : 1 }"
+                     style="flex-basis: 96px;"
+                     class="group relative cursor-pointer overflow-hidden rounded-3xl bg-[#111] ring-1 transition-[flex-grow,box-shadow] duration-700 ease-[cubic-bezier(.16,1,.3,1)]"
+                     :class="active === {{ $i }} ? 'ring-primary shadow-[0_30px_80px_-30px_rgba(193,18,31,.6)]' : 'ring-line shadow-lg shadow-black/5 hover:ring-primary/40'">
+
+                    {{-- Panel aktif --}}
+                    <div x-show="active === {{ $i }}"
+                         x-transition:enter="transition-opacity duration-300 ease-out" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+                         class="absolute inset-0">
+                        <x-team-panel-body :team="$team" :image="$teamsData[$i]['image']" />
+                    </div>
+
+                    {{-- Strip nonaktif: foto redup + logo + nama vertikal --}}
+                    <div x-show="active !== {{ $i }}" x-transition.opacity.duration.300ms class="absolute inset-0">
+                        <img src="{{ $teamsData[$i]['image'] }}" alt="" aria-hidden="true" decoding="async"
+                             class="absolute inset-0 h-full w-full object-cover grayscale opacity-40 transition-[filter,opacity] duration-500 group-hover:grayscale-0 group-hover:opacity-60">
+                        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/90"></div>
+                        <div class="relative flex h-full flex-col items-center justify-between py-6">
+                            <span class="grid h-14 w-14 place-items-center rounded-full bg-white shadow-lg transition-transform duration-500 group-hover:scale-110">
+                                <img loading="lazy" decoding="async" src="{{ asset($team->logo_path) }}" alt="Logo {{ $team->team_name }}" class="h-10 w-10 object-contain">
+                            </span>
+                            <span class="whitespace-nowrap font-display text-2xl font-bold tracking-wide text-white"
+                                  style="writing-mode: vertical-rl; transform: rotate(180deg);">{{ $team->team_name }}</span>                        </div>
+                    </div>
+                </div>
+            @endforeach
         </div>
 
-        {{-- Accordion Section --}}
-        <div class="mx-auto max-w-6xl px-6 w-full mt-6">
-            {{-- ============ DESKTOP: ACCORDION HORIZONTAL (md ke atas) ============ --}}
-            <div x-data="{ active: -1 }" x-cloak
-                 @mouseleave="active = -1"
-                 class="hidden gap-3 md:flex w-full"
-                 style="height: 72vh; min-height: 540px;">
+        {{-- ============ MOBILE: AKORDION VERTIKAL (di bawah md) ============ --}}
+        <div x-data="{ active: 0, toggle(i, el) {
+                this.active = this.active === i ? -1 : i;
+                // Kartu yang baru dibuka digeser ke atas layar agar langsung terlihat
+                if (this.active === i) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 320);
+             } }"
+             x-cloak class="flex flex-col gap-3 md:hidden w-full">
+            @foreach ($teams as $team)
+                @php $i = $loop->index; @endphp
+                <div class="scroll-mt-24 overflow-hidden rounded-3xl ring-1 transition-colors duration-300"
+                     :class="active === {{ $i }} ? 'ring-primary bg-surface shadow-xl shadow-primary/10' : 'ring-line bg-surface shadow-sm'">
+                    <button type="button" @click="toggle({{ $i }}, $el.parentElement)" :aria-expanded="active === {{ $i }}"
+                            class="tap flex w-full items-center gap-4 p-4 text-left">
+                        <span class="grid h-12 w-12 flex-shrink-0 place-items-center rounded-full bg-canvas ring-1 ring-line">
+                            <img loading="lazy" decoding="async" src="{{ asset($team->logo_path) }}" alt="Logo {{ $team->team_name }}" class="h-9 w-9 object-contain">
+                        </span>
+                        <span class="min-w-0 flex-1">
+                            <span class="block font-display text-lg font-bold text-ink">{{ $team->team_name }}</span>
+                            <span class="block text-xs font-semibold uppercase tracking-wider text-primary">{{ $team->krti_division }}</span>
+                        </span>
+                        <svg class="h-5 w-5 text-ink transition-transform duration-300" :class="active === {{ $i }} && 'rotate-180'"
+                             fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+                    </button>
 
-                @foreach ($teams as $team)
-                    @php $i = $loop->index; @endphp
-                    <div
-                        @mouseenter="active = {{ $i }}"
-                        @click="active = {{ $i }}"
-                        :style="{ flexGrow: active === {{ $i }} ? 6 : (active === -1 ? 1 : 0) }"
-                        style="flex-basis: 80px;"
-                        class="relative cursor-pointer overflow-hidden rounded-xl transition-[flex-grow] duration-500 ease-in-out"
-                        :class="active === {{ $i }} ? 'bg-primary' : 'bg-surface'">
-
-                        {{-- Konten aktif --}}
-                        <div x-show="active === {{ $i }}" x-transition:enter.delay.150ms class="h-full">
-                            <x-team-panel-body :team="$team" :image="$teamsData[$i]['image']" />
-                        </div>
-
-                        {{-- Strip nonaktif --}}
-                        <div x-show="active !== {{ $i }}" class="grid grid-rows-3 h-full w-full items-center justify-items-center py-6">
-                            <img src="{{ asset($team->logo_path) }}" alt="{{ $team->team_name }}" loading="lazy" decoding="async" class="h-9 w-9 object-contain self-start" />
-                            <div></div>
-                            <span class="whitespace-nowrap text-sm tracking-wider text-body self-end"
-                                  style="writing-mode: vertical-rl; transform: rotate(180deg);">{{ $team->team_name }}</span>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-
-            {{-- ============ MOBILE: ACCORDION VERTIKAL (di bawah md) ============ --}}
-            <div x-data="{
-                    active: -1,
-                    toggle(i) {
-                        this.active = this.active === i ? -1 : i;
-                    }
-                 }"
-                 x-cloak class="flex flex-col gap-3 md:hidden w-full overflow-y-auto max-h-[60vh] pr-1">
-                @foreach ($teams as $team)
-                    @php $i = $loop->index; @endphp
-                    <div class="overflow-hidden rounded-xl transition-colors duration-300"
-                         :class="active === {{ $i }} ? 'bg-primary' : 'bg-surface'">
-
-                        <button type="button" @click="toggle({{ $i }})"
-                            class="flex w-full items-center gap-3 p-4 text-left">
-                            <img src="{{ asset($team->logo_path) }}" alt="{{ $team->team_name }}" loading="lazy" decoding="async" class="h-9 w-9 object-contain" />
-                            <span class="flex-1 font-semibold"
-                                  :class="active === {{ $i }} ? 'text-white' : 'text-ink'">{{ $team->team_name }}</span>
-                            <span class="text-sm font-bold"
-                                  :class="active === {{ $i }} ? 'text-white/70' : 'text-body/40'">{{ str_pad($team->order, 2, '0', STR_PAD_LEFT) }}</span>
-                            <svg class="h-5 w-5 transition-transform duration-300" :class="active === {{ $i }} ? 'rotate-180 text-white' : 'text-body'"
-                                 fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
-                        </button>
-
-                        {{-- Panel body dengan max-height transition untuk animasi smooth --}}
-                        <div x-ref="panel{{ $i }}"
-                             class="overflow-hidden transition-[max-height,opacity] duration-500 ease-in-out"
-                             :style="active === {{ $i }}
-                                 ? 'max-height: ' + ($refs.panel{{ $i }}.scrollHeight) + 'px; opacity: 1;'
-                                 : 'max-height: 0px; opacity: 0;'">
-                            <div class="px-4 pb-5">
+                    {{-- Tinggi panel tetap (34rem), jadi max-height bisa pasti tanpa mengukur DOM --}}
+                    <div class="overflow-hidden transition-[max-height,opacity] duration-500 ease-in-out"
+                         :style="active === {{ $i }} ? 'max-height: 36rem; opacity: 1;' : 'max-height: 0px; opacity: 0;'">
+                        <div class="h-[34rem] p-2 pt-0">
+                            <div class="h-full overflow-hidden rounded-2xl">
                                 <x-team-panel-body :team="$team" :image="$teamsData[$i]['image']" />
                             </div>
                         </div>
                     </div>
-                @endforeach
-            </div>
+                </div>
+            @endforeach
         </div>
     </div>
-</div>
+</section>
 
 </x-layout.app>

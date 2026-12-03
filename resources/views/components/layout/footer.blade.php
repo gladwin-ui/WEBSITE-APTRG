@@ -1,5 +1,5 @@
 @props(['fullpage' => false])
-<footer {{ $attributes->merge(['class' => 'w-full bg-black text-white pt-10 pb-6 px-6 sm:px-8 ' . (($fullpage || request()->routeIs('home')) ? 'mt-0' : 'mt-16')]) }}>
+<footer {{ $attributes->merge(['class' => 'w-full bg-black text-white pt-10 pb-6 px-6 sm:px-8']) }}>
     <div class="max-w-5xl mx-auto">
 
         {{-- 3-Column Layout on Desktop --}}
@@ -8,7 +8,7 @@
             {{-- Col 1: Logo, Tagline, & Social Media --}}
             <div class="flex flex-col items-center md:items-start space-y-4">
                 <div class="flex items-center space-x-3 justify-center md:justify-start">
-                    <img src="{{ asset('images/logo-aptrg.svg') }}" alt="APTRG Logo" class="h-14 w-14 object-contain">
+                    <img loading="lazy" decoding="async" src="{{ asset('images/logo-aptrg.svg') }}" alt="APTRG Logo" class="h-14 w-14 object-contain">
                     <div class="text-left">
                         <h2 class="text-lg font-black tracking-widest uppercase text-white">APTRG</h2>
                         <p class="text-[10px] text-white/50">Aeromodelling & Payload Telemetry Research Group</p>
