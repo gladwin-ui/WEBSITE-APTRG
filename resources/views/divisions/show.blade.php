@@ -1,8 +1,9 @@
 <x-layout.app :title="$division->name">
 
 {{-- ============ 1. HERO BANNER ============ --}}
-<section class="relative">
-    <div class="relative w-full overflow-hidden md:h-80">
+{{-- -mt-20: banner naik ke belakang navbar transparan (tanpa strip putih di atas) --}}
+<section class="relative -mt-20">
+    <div class="relative w-full overflow-hidden md:h-[25rem]">
         {{-- Foto banner divisi (fallback placeholder bila kosong) --}}
         <img decoding="async" src="{{ $division->image_path ? asset($division->image_path) : asset('images/foto-bersama.jpg') }}"
              alt="Dokumentasi {{ $division->name }}"
@@ -12,7 +13,7 @@
         <div class="absolute inset-0" style="background-color: rgba(15,20,30,0.6);"></div>
 
         {{-- Konten hero rata kiri --}}
-        <div class="relative flex items-center pt-8 pb-24 md:absolute md:inset-0 md:p-0">
+        <div class="relative flex items-center pt-28 pb-24 md:absolute md:inset-0 md:px-0 md:pb-0 md:pt-20">
             <div class="mx-auto w-full max-w-6xl px-6">
                 <a href="{{ route('divisions.index') }}"
                    class="reveal reveal-left mb-3 inline-flex items-center gap-1.5 text-xs font-medium tracking-wide text-white/80 hover:text-white">

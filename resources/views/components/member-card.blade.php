@@ -18,7 +18,8 @@
     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
 
     <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-        <span class="inline-block rounded-full bg-primary px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">{{ $member->position }}</span>
+        {{-- rounded-md (bukan pil): jabatan panjang bisa turun baris tanpa bentuk aneh/menabrak nama --}}
+        <span class="inline-block max-w-full rounded-md bg-primary px-2.5 py-1 text-[10px] font-bold uppercase leading-snug tracking-wider text-white">{{ $member->position }}</span>
         <h4 class="mt-3 font-display text-lg sm:text-xl font-bold leading-tight text-white">{{ $member->name }}</h4>
         <div class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 group-hover:grid-rows-[1fr] max-md:grid-rows-[1fr]">
             <div class="overflow-hidden">

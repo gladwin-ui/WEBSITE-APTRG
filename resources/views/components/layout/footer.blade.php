@@ -1,5 +1,6 @@
 @props(['fullpage' => false])
-<footer {{ $attributes->merge(['class' => 'w-full bg-black text-white pt-10 pb-6 px-6 sm:px-8']) }}>
+{{-- pb-24 di HP: baris kredit tidak tertutup tombol "kembali ke atas" --}}
+<footer {{ $attributes->merge(['class' => 'w-full bg-black text-white pt-10 pb-24 sm:pb-6 px-6 sm:px-8']) }}>
     <div class="max-w-5xl mx-auto">
 
         {{-- 3-Column Layout on Desktop --}}

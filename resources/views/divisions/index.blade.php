@@ -36,7 +36,7 @@
 </div>
 
 {{-- ====== MOBILE: LAYOUT SEDERHANA ====== --}}
-<div class="tc-mobile bg-[#1a1a1a] px-6 py-10">
+<div class="tc-mobile -mt-20 bg-[#1a1a1a] px-6 pt-28 pb-10">
     <h1 class="mb-6 text-2xl font-bold text-white">Divisi Laboratorium</h1>
     <div class="space-y-4">
         @foreach ($divisions as $d)

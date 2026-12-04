@@ -22,7 +22,7 @@
                 @php $hasPhoto = $leader->photo_path && ! str_contains($leader->photo_path, 'avatar-placeholder'); @endphp
                 <div class="reveal reveal-up flex items-center gap-4 mb-6">
                     <span class="font-display text-sm font-semibold text-primary">01</span>
-                    <h3 class="text-2xl sm:text-3xl font-bold">Pimpinan</h3>
+                    <h3 class="text-2xl sm:text-3xl font-bold">Kapten</h3>
                     <span class="h-px flex-1 bg-line"></span>
                 </div>
 
@@ -53,13 +53,9 @@
                     <span class="h-3 w-3 rounded-full bg-primary shadow-[0_0_16px_4px_rgba(193,18,31,.6)]"></span>
                 </div>
 
-                <div class="reveal reveal-up flex flex-wrap items-center gap-x-4 gap-y-3 mb-6">
+                <div class="reveal reveal-up flex items-center gap-4 mb-6">
                     <h3 class="text-2xl sm:text-3xl font-bold">{{ $tier['label'] }}</h3>
-                    <span class="hidden sm:block h-px flex-1 bg-line"></span>
-                    <span class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs text-body shadow-sm">
-                        <svg class="h-3.5 w-3.5 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" /></svg>
-                        Di bawah <strong class="font-semibold text-ink">{{ $tier['reportsTo']->position }}</strong>
-                    </span>
+                    <span class="h-px flex-1 bg-line"></span>
                 </div>
 
                 {{-- Panel foto: grid di HP, "akordion" melebar saat hover di desktop --}}

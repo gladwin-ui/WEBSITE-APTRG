@@ -27,12 +27,12 @@ class StructureController extends Controller
         $tiers = collect();
         if ($leader) {
             foreach ($childrenOf->get($leader->id, collect())->groupBy('level') as $level => $group) {
-                $tiers->push(['label' => self::TIER_LABELS[$level] ?? 'Pengurus', 'reportsTo' => $leader, 'members' => $group]);
+                $tiers->push(['label' => self::TIER_LABELS[$level] ?? 'Pengurus', 'members' => $group]);
 
                 foreach ($group as $head) {
                     $subs = $childrenOf->get($head->id, collect());
                     if ($subs->isNotEmpty()) {
-                        $tiers->push(['label' => self::TIER_LABELS[$subs->first()->level] ?? 'Pengurus', 'reportsTo' => $head, 'members' => $subs]);
+                        $tiers->push(['label' => self::TIER_LABELS[$subs->first()->level] ?? 'Pengurus', 'members' => $subs]);
                     }
                 }
             }
