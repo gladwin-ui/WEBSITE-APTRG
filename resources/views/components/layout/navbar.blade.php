@@ -23,9 +23,8 @@
             : 'max-w-6xl bg-black/40 border-white/15 backdrop-blur-sm'">
 
         <!-- Logo -->
-        <a href="{{ route('home') }}" class="group flex items-center gap-2.5 pr-3">
-            <img decoding="async" src="{{ asset('images/logo-aptrg.svg') }}" alt="" class="h-9 w-9 rounded-full bg-white p-0.5 object-contain transition-transform duration-700 group-hover:rotate-[360deg]">
-            <span class="font-display text-lg font-bold tracking-tight text-white">APTRG</span>
+        <a href="{{ route('home') }}" class="flex items-center pl-1 pr-3">
+            <img decoding="async" src="{{ asset('images/logo-aptrg-tulisan.png') }}" alt="APTRG" width="532" height="120" class="h-9 w-auto">
         </a>
 
         <!-- Tautan desktop -->
