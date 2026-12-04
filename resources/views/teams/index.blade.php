@@ -68,11 +68,11 @@
                              fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
                     </button>
 
-                    {{-- Tinggi panel tetap (34rem), jadi max-height bisa pasti tanpa mengukur DOM --}}
-                    <div class="overflow-hidden transition-[max-height,opacity] duration-500 ease-in-out"
-                         :style="active === {{ $i }} ? 'max-height: 36rem; opacity: 1;' : 'max-height: 0px; opacity: 0;'">
-                        <div class="h-[34rem] p-2 pt-0">
-                            <div class="h-full overflow-hidden rounded-2xl">
+                    {{-- Tinggi panel mengikuti isi (foto + teks); grid 0fr→1fr menganimasikan tinggi aslinya --}}
+                    <div class="grid transition-[grid-template-rows,opacity] duration-500 ease-in-out"
+                         :style="active === {{ $i }} ? 'grid-template-rows: 1fr; opacity: 1;' : 'grid-template-rows: 0fr; opacity: 0;'">
+                        <div class="min-h-0 overflow-hidden px-2 pb-2">
+                            <div class="overflow-hidden rounded-2xl">
                                 <x-team-panel-body :team="$team" :image="$teamsData[$i]['image']" />
                             </div>
                         </div>
