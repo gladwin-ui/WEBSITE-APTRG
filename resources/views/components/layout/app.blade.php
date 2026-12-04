@@ -1,6 +1,8 @@
-@props(['title' => null, 'fullpage' => false])
+@props(['title' => null, 'description' => null, 'fullpage' => false])
 @php
     $isFullpage = $fullpage || request()->routeIs('home');
+    $pageTitle = $title ? $title . ' | APTRG Telkom University' : 'APTRG Telkom University — Fight Together, Win Together';
+    $pageDescription = Str::limit($description ?? 'Aeromodelling & Payload Telemetry Research Group (APTRG) Telkom University: riset UAV, aeromodelling, telemetri muatan, dan tim Kontes Robot Terbang Indonesia (KRTI).', 160);
 @endphp
 
 <!DOCTYPE html>
@@ -10,8 +12,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#000000">
-    <title>{{ $title ? $title . ' | APTRG Telkom University' : 'APTRG Telkom University — Fight Together, Win Together' }}</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-aptrg.svg') }}">
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $pageDescription }}">
+    <link rel="canonical" href="{{ url()->current() }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="APTRG Telkom University">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:description" content="{{ $pageDescription }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('images/og-aptrg.jpg') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="32x32">
+    <link rel="icon" type="image/png" href="{{ asset('favicon-32.png') }}" sizes="32x32">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">

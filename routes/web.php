@@ -5,6 +5,7 @@ use App\Http\Controllers\CompetitionTeamController;
 use App\Http\Controllers\DivisionController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\StructureController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,3 +20,4 @@ Route::get('/tim-krti/{slug}', [CompetitionTeamController::class, 'show'])->name
 
 Route::get('/prestasi', [AchievementController::class, 'index'])->name('achievements.index');
 Route::get('/struktur', [StructureController::class, 'index'])->name('structure');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');

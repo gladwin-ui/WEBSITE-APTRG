@@ -19,7 +19,7 @@
     ];
 @endphp
 
-<x-layout.app title="Profil & Visi Misi">
+<x-layout.app title="Profil & Visi Misi" description="Profil, sejarah, visi, dan misi Aeromodelling & Payload Telemetry Research Group (APTRG) Telkom University.">
 
     {{-- ===== HERO: judul besar + logo berorbit ===== --}}
     <section class="relative -mt-20 pt-20 min-h-[92vh] flex items-center overflow-hidden bg-[#0a0a0a] text-white">
@@ -52,7 +52,7 @@
                 </div>
             </div>
 
-            <!-- Logo dengan cincin orbit -->
+            {{-- Logo dengan cincin orbit --}}
             <div class="lg:col-span-5 reveal reveal-zoom d-2 hidden sm:block">
                 <div class="relative mx-auto aspect-square w-full max-w-md">
                     <div class="orbit absolute inset-0 rounded-full border border-dashed border-white/20">
@@ -146,7 +146,7 @@
     <section id="riset" class="relative py-24 bg-canvas text-ink overflow-hidden">
         <x-light-decor glow="left" />
 
-        <!-- Pita fokus riset berjalan -->
+        {{-- Pita fokus riset berjalan --}}
         <div class="relative overflow-hidden border-y border-line bg-surface py-5 mb-20" aria-hidden="true">
             <div class="marquee font-display text-4xl sm:text-6xl font-bold whitespace-nowrap">
                 @for ($i = 0; $i < 4; $i++)

@@ -1,16 +1,20 @@
 <x-layout.app>
 
+@push('head')
+    <link rel="preload" as="image" href="{{ asset('images/hero-poster.webp') }}" fetchpriority="high">
+@endpush
+
 <div id="home-root" class="overflow-x-hidden" style="background-color:#000000;">
 
     {{-- ===== SECTION 1: VIDEO HERO ===== --}}
     <section data-bg="#000000" class="relative h-[100svh] min-h-[34rem] w-full overflow-hidden text-white flex items-center bg-black">
-        <!-- Background Video -->
+        {{-- Video latar; poster = frame pertama video agar tidak ada lompatan gambar saat video mulai --}}
         <video data-hero-zoom class="absolute inset-0 h-full w-full object-cover"
-               data-src="{{ asset('videos/aptrg-hero.mp4') }}" poster="{{ asset('images/foto-bersama.jpg') }}" preload="none" muted loop playsinline></video>
+               data-src="{{ asset('videos/aptrg-hero.mp4') }}" poster="{{ asset('images/hero-poster.webp') }}" preload="none" muted loop playsinline></video>
         <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/20"></div>
         <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black to-transparent"></div>
 
-        <!-- Video Hero Text -->
+        {{-- Teks hero --}}
         <div data-hero-fade class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 pt-20 w-full text-left">
             <div class="max-w-3xl">
                 <h1 data-split="0.15" class="text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-[1.02]">
@@ -27,13 +31,13 @@
                         Profil Lab <span class="nudge">&rarr;</span>
                     </a>
                     <a href="#about" class="inline-flex items-center px-7 py-3.5 bg-white/15 hover:bg-white hover:text-ink border border-white/25 text-white font-semibold rounded-full transition-all duration-300">
-                        Kegiatan Lab
+                        Tentang Kami
                     </a>
                 </div>
             </div>
         </div>
 
-        <!-- Scroll Indicator -->
+        {{-- Indikator scroll --}}
         <div class="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-10 hidden [@media(min-height:640px)]:flex flex-col items-center pointer-events-none text-white/60">
             <span class="reveal reveal-up text-xs uppercase tracking-widest font-bold mb-2">Scroll</span>
             <svg class="reveal reveal-up d-1 h-6 w-6 animate-bounce" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
@@ -44,7 +48,7 @@
 
     {{-- ===== SECTION 2: TENTANG (putih) ===== --}}
     <section id="about" data-bg="#ffffff" class="relative w-full flex lg:min-h-screen items-center pt-24 pb-48 sm:pb-64 text-ink bg-white overflow-hidden">
-        <!-- Tulisan outline raksasa yang bergeser mengikuti scroll -->
+        {{-- Tulisan outline raksasa yang bergeser mengikuti scroll --}}
         <div class="pointer-events-none absolute bottom-6 left-0 whitespace-nowrap select-none" aria-hidden="true">
             <div data-scroll-x="-30" class="text-outline text-[8rem] sm:text-[12rem] font-display font-bold leading-none text-primary/20">
                 FIGHT TOGETHER &middot; WIN TOGETHER &middot; YES WE CAN &middot;
@@ -52,7 +56,7 @@
         </div>
 
         <div class="relative mx-auto max-w-7xl px-6 sm:px-8 w-full grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
-            <!-- Teks -->
+            {{-- Teks --}}
             <div>
                 <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase">
                     <span class="h-px w-8 bg-primary"></span> Tentang Kami
@@ -62,7 +66,7 @@
                     {{ Str::before($profile?->about ?? '', "\n\n") }}
                 </p>
 
-                <!-- Angka besar -->
+                {{-- Angka besar --}}
                 <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-y-6 border-t border-line pt-8">
                     @foreach ([
                         ['v' => now()->year - $stats['established_year'], 's' => '+', 'l' => 'Tahun'],
@@ -83,7 +87,7 @@
                 </a>
             </div>
 
-            <!-- Foto besar + elemen melayang -->
+            {{-- Foto besar + elemen melayang --}}
             <div class="relative reveal reveal-zoom d-1">
                 <div class="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl">
                     <img loading="lazy" decoding="async" data-parallax="8" src="{{ asset('images/foto-balikpapan.jpg') }}" alt="Anggota APTRG" class="absolute inset-x-0 -top-[10%] h-[120%] w-full object-cover">
@@ -107,7 +111,7 @@
     <section data-bg="#C1121F" class="relative w-full py-24 sm:py-32 text-white overflow-hidden" style="background-color: #C1121F;">
         <div class="absolute inset-0 bg-grid opacity-40"></div>
         <div class="relative mx-auto grid max-w-7xl gap-14 px-4 sm:px-8 grid-cols-1 lg:grid-cols-2 w-full">
-            <!-- Divisi -->
+            {{-- Divisi --}}
             <div>
                 <div class="mb-8 flex items-end justify-between gap-4">
                     <h2 data-split class="text-4xl sm:text-5xl font-bold leading-none">Divisi</h2>
@@ -130,7 +134,7 @@
                 </div>
             </div>
 
-            <!-- Tim Lomba -->
+            {{-- Tim Lomba --}}
             <div>
                 <div class="mb-8 flex items-end justify-between gap-4">
                     <h2 data-split="0.1" class="text-4xl sm:text-5xl font-bold leading-none">Tim Lomba</h2>
@@ -158,10 +162,10 @@
         </div>
     </section>
 
-    {{-- ===== SECTION 3b: PRESTASI TERBARU (gelap) ===== --}}
+    {{-- ===== SECTION 3b: PRESTASI TERBARU (abu terang) ===== --}}
     <section data-bg="#F7F7F7" class="relative w-full py-24 text-ink overflow-hidden bg-canvas">
         <x-light-decor />
-        <!-- Pita berjalan -->
+        {{-- Pita berjalan --}}
         <div class="absolute top-0 inset-x-0 bg-primary py-2 text-white overflow-hidden" aria-hidden="true">
             <div class="marquee whitespace-nowrap text-xs font-bold uppercase tracking-[0.3em]">
                 @for ($i = 0; $i < 2; $i++)
@@ -201,12 +205,12 @@
 
     {{-- ===== SECTION 4: SOROTAN TIM ===== --}}
     <section data-bg="#0B0B0B" class="relative w-full flex min-h-[80svh] lg:min-h-screen items-center overflow-hidden text-white py-24" style="background-color: #0B0B0B;">
-        <!-- Background Team Photo -->
+        {{-- Foto bersama sebagai latar --}}
         <img loading="lazy" decoding="async" data-parallax="4" src="{{ asset('images/foto-bersama.jpg') }}" alt="" aria-hidden="true" class="absolute inset-x-0 -top-[5%] h-[110%] w-full object-cover object-top">
-        <!-- Subtle dark overlay so text is readable -->
+        {{-- Lapisan gelap agar teks terbaca --}}
         <div class="absolute inset-0" style="background-color: rgba(0,0,0,0.45);"></div>
 
-        <!-- CTA Text — no card/box background, floating directly over photo -->
+        {{-- Ajakan langsung di atas foto, tanpa kartu --}}
         <div class="relative z-10 mx-auto max-w-3xl px-6 sm:px-8 w-full text-center">
             <h2 data-split class="text-3xl sm:text-5xl md:text-6xl font-bold leading-[1.05] drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)]">Fight Together, Win Together, Yes We Can</h2>
             <p class="reveal reveal-up d-1 mx-auto mt-6 max-w-2xl text-white/90 text-sm sm:text-base leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">

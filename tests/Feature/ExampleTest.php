@@ -30,6 +30,26 @@ class ExampleTest extends TestCase
     public function test_unknown_slugs_return_404(): void
     {
         $this->get('/divisi/tidak-ada')->assertNotFound();
-        $this->get('/tim-krti/tidak-ada')->assertNotFound();
+        $this->get('/tim-krti/tidak-ada')->assertNotFound()->assertSee('Sinyal hilang di udara.');
+    }
+
+    public function test_pages_have_seo_meta(): void
+    {
+        $this->get('/profil')
+            ->assertSee('<meta name="description"', false)
+            ->assertSee('<meta property="og:image"', false)
+            ->assertSee('<link rel="canonical"', false);
+    }
+
+    public function test_sitemap_lists_every_detail_page(): void
+    {
+        $response = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
+
+        foreach (Division::pluck('slug') as $slug) {
+            $response->assertSee(route('divisions.show', $slug), false);
+        }
+        foreach (CompetitionTeam::pluck('slug') as $slug) {
+            $response->assertSee(route('teams.show', $slug), false);
+        }
     }
 }

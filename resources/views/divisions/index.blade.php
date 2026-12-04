@@ -1,4 +1,4 @@
-<x-layout.app title="Divisi Laboratorium">
+<x-layout.app title="Divisi Laboratorium" description="Divisi riset APTRG Telkom University: Mekanik, Sistem, Ground Control Station, dan Non-Technical — tempat wahana UAV dirancang, dirakit, dan diterbangkan.">
 
 {{-- Oswald hanya dipakai scene kartu desktop; HP tidak mengunduhnya --}}
 @push('head')

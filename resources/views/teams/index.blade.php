@@ -1,4 +1,4 @@
-<x-layout.app title="Tim Lomba">
+<x-layout.app title="Tim Lomba" description="Tim APTRG Telkom University yang berlaga di Kontes Robot Terbang Indonesia (KRTI) dan kompetisi UAV lainnya.">
 
 <x-page-hero title="Tim Lomba APTRG"
              subtitle="Wahana terbang otonom yang mewakili Telkom University. Arahkan atau klik untuk menjelajahi tiap tim."

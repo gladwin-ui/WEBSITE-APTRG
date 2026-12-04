@@ -16,7 +16,6 @@ auth.json
 /storage/framework/cache/data/*
 
 # File kerja lokal
-/bg tim lomba.png
 /ASSET
 /ASSET LOGO
 *PROMPT*.md

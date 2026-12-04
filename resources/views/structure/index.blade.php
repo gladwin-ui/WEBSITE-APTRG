@@ -1,4 +1,4 @@
-<x-layout.app title="Struktur Kepengurusan">
+<x-layout.app title="Struktur Kepengurusan" description="Struktur kepengurusan APTRG Telkom University: kapten, wakil, sekretaris, bendahara, dan koordinator divisi.">
     <x-page-hero title="Struktur Organisasi"
                  subtitle="Orang-orang di balik setiap penerbangan APTRG."
                  image="images/bg-tim-lomba.webp">
@@ -47,7 +47,7 @@
 
             {{-- ===== TINGKAT BERIKUTNYA ===== --}}
             @foreach ($tiers as $tier)
-                <!-- Penghubung antar tingkat -->
+                {{-- Penghubung antar tingkat --}}
                 <div class="reveal reveal-up mx-auto my-8 flex flex-col items-center" aria-hidden="true">
                     <span class="h-14 w-px bg-gradient-to-b from-primary/0 via-primary to-primary"></span>
                     <span class="h-3 w-3 rounded-full bg-primary shadow-[0_0_16px_4px_rgba(193,18,31,.6)]"></span>
@@ -70,7 +70,7 @@
         </div>
     </section>
 
-    <!-- AJAKAN -->
+    {{-- AJAKAN --}}
     <section class="bg-primary text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 flex flex-col md:flex-row items-center justify-between gap-6">
             <h2 data-split class="text-3xl sm:text-4xl font-bold">Siap terbang bersama kami?</h2>

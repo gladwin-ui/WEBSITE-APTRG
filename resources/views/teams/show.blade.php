@@ -1,5 +1,5 @@
-<x-layout.app :title="$team->team_name">
-    <!-- HEADER: banner foto, seragam dengan halaman lain -->
+<x-layout.app :title="$team->team_name" :description="$team->description">
+    {{-- HEADER: banner foto, seragam dengan halaman lain --}}
     <x-page-hero :title="$team->team_name"
                  :subtitle="$team->tagline ? '“' . $team->tagline . '”' : null"
                  image="images/bg-tim-lomba.webp">
@@ -15,11 +15,11 @@
         </div>
     </x-page-hero>
 
-    <!-- MAIN DETAIL SECTION -->
+    {{-- MAIN DETAIL SECTION --}}
     <section class="py-16 bg-canvas border-b border-line">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                <!-- Deskripsi & Tema Misi -->
+                {{-- Deskripsi & Tema Misi --}}
                 <div class="lg:col-span-7 space-y-8">
                     <x-card class="p-8">
                         <x-section-heading title="Deskripsi Tim" />
@@ -40,7 +40,7 @@
                         </p>
                     </x-card>
 
-                    <!-- Prestasi Tim Ini -->
+                    {{-- Prestasi Tim Ini --}}
                     <x-card class="p-8">
                         <x-section-heading title="Prestasi Tim {{ $team->team_name }}" />
                         @if ($team->achievements->count() > 0)
@@ -61,7 +61,7 @@
                     </x-card>
                 </div>
 
-                <!-- Spesifikasi & Ilustrasi -->
+                {{-- Spesifikasi & Ilustrasi --}}
                 <div class="lg:col-span-5 space-y-8">
                     <x-card class="p-8">
                         <x-section-heading title="Spesifikasi Teknis Wahana" />
@@ -77,7 +77,7 @@
                         </table>
                     </x-card>
 
-                    <!-- Placeholder UAV Image -->
+                    {{-- Placeholder UAV Image --}}
                     <x-card class="p-4 text-center">
                         <img loading="lazy" decoding="async" src="{{ asset($team->image_path ?: 'images/placeholder-uav.svg') }}"
                              alt="{{ $team->team_name }} Aircraft"

@@ -8,7 +8,7 @@
     };
 @endphp
 
-<x-layout.app title="Prestasi Laboratorium">
+<x-layout.app title="Prestasi Laboratorium" description="Daftar prestasi APTRG Telkom University di KRTI, TEKNOFEST, KOMURINDO, dan kompetisi UAV nasional maupun internasional.">
     <x-page-hero title="Prestasi Laboratorium"
                  subtitle="Jejak penghargaan dan pencapaian kebanggaan APTRG di tingkat Nasional maupun Internasional."
                  image="images/foto-bersama.jpg">
@@ -33,7 +33,7 @@
         <x-light-decor />
         <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            <!-- FILTER CHIPS -->
+            {{-- FILTER CHIPS --}}
             <div class="reveal reveal-up md:sticky md:top-24 z-20 mb-10 sm:mb-14 rounded-2xl border border-line bg-surface p-3 sm:p-5 shadow-sm space-y-2 sm:space-y-3">
                 <div class="snap-row no-scrollbar flex items-center gap-2 overflow-x-auto sm:flex-wrap sm:overflow-visible" role="group" aria-label="Filter tahun">
                     <span class="min-w-[4.5rem] flex-shrink-0 pr-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-body sm:w-24">Tahun</span>
@@ -62,13 +62,13 @@
                 </div>
             </div>
 
-            <!-- TIMELINE PER TAHUN -->
+            {{-- TIMELINE PER TAHUN --}}
             <div class="relative">
                 <div class="absolute left-5 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-primary/40 to-transparent md:-translate-x-1/2" aria-hidden="true"></div>
 
                 @foreach ($byYear as $y => $items)
                     <div class="relative mb-12" x-show="groupVisible('{{ $y }}', @js($items->pluck('competition')->values()))" x-transition.opacity.duration.300ms>
-                        <!-- Penanda tahun -->
+                        {{-- Penanda tahun --}}
                         <div class="reveal reveal-zoom relative z-10 flex md:justify-center mb-8">
                             <span class="inline-flex items-center rounded-full bg-primary px-5 py-2 text-lg font-extrabold text-white shadow-lg ring-8 ring-canvas">{{ $y }}</span>
                         </div>
@@ -79,7 +79,7 @@
                                 <div data-ach data-year="{{ $y }}" data-comp="{{ $ach->competition }}"
                                      x-show="show('{{ $y }}', @js($ach->competition))" x-transition.duration.300ms
                                      class="relative pl-14 md:pl-0 {{ $left ? 'md:col-start-1' : 'md:col-start-2 md:mt-16' }}">
-                                    <!-- Titik pada garis (mobile: kiri; desktop: di garis tengah) -->
+                                    {{-- Titik pada garis (mobile: kiri; desktop: di garis tengah) --}}
                                     <span class="absolute left-5 top-7 -translate-x-1/2 {{ $left ? 'md:left-auto md:-right-8 md:translate-x-1/2' : 'md:-left-8' }} h-4 w-4 rounded-full bg-surface border-4 border-primary z-10" aria-hidden="true"></span>
 
                                     <article class="reveal {{ $left ? 'reveal-left' : 'reveal-right' }} group lift relative rounded-2xl border border-line bg-surface p-6 hover:border-primary">
@@ -115,7 +115,7 @@
                     </div>
                 @endforeach
 
-                <!-- Kosong -->
+                {{-- Kosong --}}
                 <div x-show="!anyVisible" x-cloak x-transition class="relative z-10 rounded-2xl border border-dashed border-line bg-surface p-10 text-center">
                     <p class="font-bold text-ink">Tidak ada prestasi untuk filter ini.</p>
                     <button type="button" @click="year = 'all'; comp = 'all'" class="mt-3 text-sm font-bold text-primary hover:underline">Tampilkan semua</button>

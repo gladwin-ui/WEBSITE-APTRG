@@ -21,14 +21,14 @@
             ? 'max-w-5xl bg-black/85 border-white/10 shadow-[0_10px_40px_-10px_rgba(0,0,0,.6)] backdrop-blur-sm'
             : 'max-w-6xl bg-black/40 border-white/15 backdrop-blur-sm'">
 
-        <!-- Logo -->
+        {{-- Logo --}}
         <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-3 pl-1 pr-3">
             <img decoding="async" src="{{ asset('images/logo-telkom-putih.png') }}" alt="Telkom University" width="131" height="160" class="h-7 sm:h-10 w-auto">
             <span class="h-5 sm:h-7 w-px bg-white/25" aria-hidden="true"></span>
             <img decoding="async" src="{{ asset('images/logo-aptrg-tulisan.png') }}" alt="APTRG" width="532" height="120" class="h-6 sm:h-9 w-auto">
         </a>
 
-        <!-- Tautan desktop -->
+        {{-- Tautan desktop --}}
         <div class="hidden lg:flex items-center gap-1">
             @foreach ($links as $link)
                 <a href="{{ route($link['route']) }}" @if ($link['active']) aria-current="page" @endif
@@ -44,7 +44,7 @@
                 Hubungi Kami
             </a>
 
-            <!-- Tombol menu (mobile/tablet) -->
+            {{-- Tombol menu (mobile/tablet) --}}
             <button type="button" @click="open = !open" :aria-expanded="open" aria-label="Buka menu navigasi"
                     class="lg:hidden grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 active:scale-90">
                 <span class="relative block h-3.5 w-5">
@@ -56,7 +56,7 @@
         </div>
     </div>
 
-    <!-- Menu layar penuh (mobile/tablet) -->
+    {{-- Menu layar penuh (mobile/tablet) --}}
     <div x-show="open" x-cloak
          x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="opacity-0 -translate-y-3" x-transition:enter-end="opacity-100 translate-y-0"
          x-transition:leave="transition duration-200 ease-in" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"

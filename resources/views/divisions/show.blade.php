@@ -1,4 +1,4 @@
-<x-layout.app :title="$division->name">
+<x-layout.app :title="$division->name" :description="$division->short_description">
 
 {{-- ============ 1. HERO BANNER ============ --}}
 {{-- -mt-20: banner naik ke belakang navbar transparan (tanpa strip putih di atas) --}}
