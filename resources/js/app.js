@@ -134,11 +134,11 @@ function initScrollReveal() {
 }
 
 /* ============ VIDEO LATAR: <video data-src> ============
-   Video hanya diunduh di desktop tanpa mode hemat data; HP cukup menampilkan poster (hemat kuota).
+   Video diputar di desktop dan HP; hanya mode hemat data / kurangi gerakan yang cukup menampilkan poster.
    Saat tidak terlihat, video dijeda agar tidak membebani CPU/GPU. */
 function initBackgroundVideos() {
     const videos = document.querySelectorAll('video[data-src]');
-    if (!videos.length || !isDesktop || saveData || reduceMotion) return;
+    if (!videos.length || saveData || reduceMotion) return;
     const obs = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
             const v = e.target;

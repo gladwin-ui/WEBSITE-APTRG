@@ -40,12 +40,18 @@
     <h1 class="mb-6 text-2xl font-bold text-white">Divisi Laboratorium</h1>
     <div class="space-y-4">
         @foreach ($divisions as $d)
-            <a href="{{ route('divisions.show', $d->slug) }}" class="tap relative block h-56 overflow-hidden rounded-xl">
-                <img src="{{ $divisionsData[$loop->index]['image'] }}" alt="{{ $d->name }}" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
-                <div class="absolute inset-0" style="background-color: rgba(15,20,30,0.55);"></div>
-                <div class="relative flex h-full flex-col justify-end p-4 text-white">
-                    <span class="text-xl font-bold">{{ $d->name }}</span>
-                    <span class="mt-1 text-xs text-white/80 line-clamp-2">{{ $d->short_description }}</span>
+            @php $item = $divisionsData[$loop->index]; @endphp
+            {{-- Meniru panel detail desktop: penanda, judul dua baris, deskripsi, tombol --}}
+            <a href="{{ $item['href'] }}" class="tap relative block h-80 overflow-hidden rounded-xl">
+                <img src="{{ $item['image'] }}" alt="{{ $d->name }}" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/20"></div>
+                <div class="relative flex h-full flex-col justify-end p-5 text-white">
+                    <span class="h-1 w-8 rounded-full bg-white"></span>
+                    <span class="mt-2 text-sm font-medium">{{ $item['place'] }}</span>
+                    <span class="mt-1 text-3xl font-bold uppercase leading-none tracking-wide">{{ $item['title'] }}</span>
+                    <span class="text-3xl font-bold uppercase leading-none tracking-wide">{{ $item['title2'] }}</span>
+                    <span class="mt-3 text-sm text-white/85 line-clamp-2">{{ $item['description'] }}</span>
+                    <span class="mt-4 inline-flex h-9 w-fit items-center rounded-full border border-white px-5 text-xs uppercase">Lihat Detail Divisi</span>
                 </div>
             </a>
         @endforeach

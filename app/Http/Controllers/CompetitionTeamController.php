@@ -21,9 +21,10 @@ class CompetitionTeamController extends Controller
         ];
 
         $teamsData = $teams->values()->map(function (CompetitionTeam $t, int $i) use ($fallbacks) {
+            // Tanpa file_exists: di Vercel folder public/images tidak ikut ke fungsi PHP
+            // (disajikan statis), jadi cek file selalu gagal dan foto tim jatuh ke fallback.
             $hasRealImage = $t->image_path
-                && $t->image_path !== 'images/placeholder-uav.svg' // placeholder generik, bukan foto tim
-                && file_exists(public_path($t->image_path));
+                && $t->image_path !== 'images/placeholder-uav.svg'; // placeholder generik, bukan foto tim
             $image = $hasRealImage ? $t->image_path : $fallbacks[$i % count($fallbacks)];
 
             return [

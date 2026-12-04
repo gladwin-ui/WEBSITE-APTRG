@@ -31,9 +31,8 @@ class DivisionController extends Controller
                 $title2 = 'DIVISION';
             }
 
-            $image = ($d->image_path && file_exists(public_path($d->image_path)))
-                ? $d->image_path
-                : 'images/bg-hero-1.webp';
+            // Tanpa file_exists: di Vercel public/images tidak ada di fungsi PHP (disajikan statis)
+            $image = $d->image_path ?: 'images/bg-hero-1.webp';
 
             return [
                 'place'       => 'APTRG',
