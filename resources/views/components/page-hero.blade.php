@@ -1,4 +1,4 @@
-@props(['eyebrow' => null, 'title', 'subtitle' => null, 'image' => 'images/bg-hero-1.webp'])
+@props(['eyebrow' => null, 'title', 'subtitle' => null, 'image' => 'images/foto-bersama.jpg'])
 
 {{-- Hero gelap untuk halaman dalam; -mt-20 agar berada di belakang navbar transparan --}}
 <section class="relative -mt-20 pt-20 overflow-hidden bg-black text-white">

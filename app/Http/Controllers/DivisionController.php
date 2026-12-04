@@ -32,7 +32,7 @@ class DivisionController extends Controller
             }
 
             // Tanpa file_exists: di Vercel public/images tidak ada di fungsi PHP (disajikan statis)
-            $image = $d->image_path ?: 'images/bg-hero-1.webp';
+            $image = $d->image_path ?: 'images/foto-bersama.jpg';
 
             return [
                 'place'       => 'APTRG',

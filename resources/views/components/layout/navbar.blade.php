@@ -7,7 +7,6 @@
         ['name' => 'Prestasi', 'route' => 'achievements.index', 'active' => request()->routeIs('achievements.*')],
         ['name' => 'Struktur', 'route' => 'structure', 'active' => request()->routeIs('structure')],
     ];
-    $oprecUrl = 'https://oprecaptrg-main-3-zip--raffaadhiyaksa2.replit.app';
 @endphp
 
 {{-- Navbar kapsul kaca yang melayang; menyusut & menggelap saat halaman di-scroll --}}
@@ -38,9 +37,9 @@
         </div>
 
         <div class="flex items-center gap-2">
-            <a href="{{ $oprecUrl }}" target="_blank" rel="noopener"
+            <a href="#kontak"
                class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary/30 transition-all duration-300 hover:bg-primary-dark hover:shadow-primary/50">
-                Gabung <span aria-hidden="true">&nearr;</span>
+                Hubungi Kami
             </a>
 
             <!-- Tombol menu (mobile/tablet) -->
@@ -67,9 +66,9 @@
                 <span class="text-base {{ $link['active'] ? 'text-primary' : 'text-white/30' }}">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
             </a>
         @endforeach
-        <a href="{{ $oprecUrl }}" target="_blank" rel="noopener"
+        <a href="#kontak" @click="open = false"
            class="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3.5 font-semibold text-white">
-            Gabung Open Recruitment <span aria-hidden="true">&nearr;</span>
+            Hubungi Kami
         </a>
     </div>
 </nav>

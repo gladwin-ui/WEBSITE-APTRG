@@ -11,7 +11,7 @@
 <x-layout.app title="Prestasi Laboratorium">
     <x-page-hero eyebrow="Hall of Fame" title="Prestasi Laboratorium"
                  subtitle="Jejak penghargaan dan pencapaian kebanggaan APTRG di tingkat Nasional maupun Internasional."
-                 image="images/hero-highlight.webp">
+                 image="images/foto-bersama.jpg">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl">
             @foreach ($stats as $s)
                 <div class="rounded-xl border border-white/15 bg-white/10 px-5 py-4">

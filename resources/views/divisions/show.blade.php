@@ -4,7 +4,7 @@
 <section class="relative">
     <div class="relative w-full overflow-hidden md:h-80">
         {{-- Foto banner divisi (fallback placeholder bila kosong) --}}
-        <img decoding="async" src="{{ $division->image_path ? asset($division->image_path) : asset('images/bg-hero-1.webp') }}"
+        <img decoding="async" src="{{ $division->image_path ? asset($division->image_path) : asset('images/foto-bersama.jpg') }}"
              alt="Dokumentasi {{ $division->name }}"
              fetchpriority="high"
              class="absolute inset-0 h-full w-full object-cover object-[50%_40%]">
@@ -131,7 +131,7 @@
     <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
         {{-- Foto utama besar (2 kolom) --}}
         <div class="reveal reveal-left d-1 group relative overflow-hidden rounded-xl md:col-span-2 border border-line bg-canvas">
-            <img loading="lazy" decoding="async" src="{{ $division->image_path ? asset($division->image_path) : asset('images/bg-hero-1.webp') }}" alt="Dokumentasi utama {{ $division->name }}"
+            <img loading="lazy" decoding="async" src="{{ $division->image_path ? asset($division->image_path) : asset('images/foto-bersama.jpg') }}" alt="Dokumentasi utama {{ $division->name }}"
                  loading="lazy" decoding="async"
                  class="h-72 w-full object-cover transition group-hover:scale-105">
             <div class="absolute inset-x-0 bottom-0 p-4" style="background-color: rgba(15,20,30,0.55);">
@@ -141,10 +141,10 @@
         {{-- Dua thumbnail bertumpuk --}}
         <div class="reveal reveal-right d-2 grid grid-rows-2 gap-4">
             <div class="overflow-hidden rounded-xl border border-line bg-canvas">
-                <img src="{{ asset('images/bg-hero-1.webp') }}" alt="Kegiatan {{ $division->name }} 1" loading="lazy" decoding="async" class="h-full w-full object-cover">
+                <img src="{{ asset('images/foto-bersama.jpg') }}" alt="Kegiatan {{ $division->name }} 1" loading="lazy" decoding="async" class="h-full w-full object-cover">
             </div>
             <div class="overflow-hidden rounded-xl border border-line bg-canvas">
-                <img src="{{ asset('images/bg-hero-2.webp') }}" alt="Kegiatan {{ $division->name }} 2" loading="lazy" decoding="async" class="h-full w-full object-cover">
+                <img src="{{ asset('images/foto-balikpapan.jpg') }}" alt="Kegiatan {{ $division->name }} 2" loading="lazy" decoding="async" class="h-full w-full object-cover">
             </div>
         </div>
     </div>

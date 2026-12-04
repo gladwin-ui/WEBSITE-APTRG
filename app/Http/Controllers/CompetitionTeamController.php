@@ -17,7 +17,7 @@ class CompetitionTeamController extends Controller
             'images/foto-sistem.webp',
             'images/foto-gcs.webp',
             'images/foto-nontech.webp',
-            'images/bg-hero-1.webp',
+            'images/foto-bersama.jpg',
         ];
 
         $teamsData = $teams->values()->map(function (CompetitionTeam $t, int $i) use ($fallbacks) {

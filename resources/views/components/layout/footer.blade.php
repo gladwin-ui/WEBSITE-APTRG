@@ -42,7 +42,7 @@
             </div>
 
             {{-- Col 2: Contact Info --}}
-            <div class="flex flex-col items-center md:items-start space-y-3">
+            <div id="kontak" class="scroll-mt-28 flex flex-col items-center md:items-start space-y-3">
                 <h3 class="text-xs uppercase tracking-widest text-white/40 font-bold">Hubungi Kami</h3>
                 <dl class="space-y-3 text-sm text-white/80">
                     <div>
@@ -81,6 +81,7 @@
         {{-- Bottom Bar --}}
         <div class="flex flex-col items-center gap-4 text-xs text-white/40 sm:flex-row sm:justify-between">
             <span class="text-center">© {{ date('Y') }} APTRG Telkom University. All rights reserved.</span>
+            <span class="text-center">Created by <span class="font-semibold text-white/70">Tim Website APTRG 2026</span></span>
         </div>
 
     </div>

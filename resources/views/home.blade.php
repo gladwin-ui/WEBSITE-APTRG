@@ -6,7 +6,7 @@
     <section data-bg="#000000" class="relative h-[100svh] min-h-[34rem] w-full overflow-hidden text-white flex items-center bg-black">
         <!-- Background Video -->
         <video data-hero-zoom class="absolute inset-0 h-full w-full object-cover"
-               data-src="{{ asset('videos/aptrg-hero.mp4') }}" poster="{{ asset('images/bg-hero-1.webp') }}" preload="none" muted loop playsinline></video>
+               data-src="{{ asset('videos/aptrg-hero.mp4') }}" poster="{{ asset('images/foto-bersama.jpg') }}" preload="none" muted loop playsinline></video>
         <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/20"></div>
         <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black to-transparent"></div>
 

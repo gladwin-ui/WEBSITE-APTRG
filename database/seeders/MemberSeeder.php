@@ -29,7 +29,7 @@ class MemberSeeder extends Seeder
             'division_id' => null,
             'study_program' => 'S1 Teknik Elektro',
             'batch' => '2024',
-            'photo_path' => 'images/pengurus/naufal.webp',
+            'photo_path' => 'images/pengurus/naufal-2026.webp',
             'order' => 1,
         ]);
 
@@ -54,7 +54,7 @@ class MemberSeeder extends Seeder
             'division_id' => null,
             'study_program' => 'S1 Teknik Telekomunikasi',
             'batch' => '2024',
-            'photo_path' => 'images/pengurus/aditya.webp',
+            'photo_path' => 'images/pengurus/aditya-2026.webp',
             'order' => 2,
         ]);
 
