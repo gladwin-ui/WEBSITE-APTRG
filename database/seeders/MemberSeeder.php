@@ -42,7 +42,7 @@ class MemberSeeder extends Seeder
             'division_id' => null,
             'study_program' => 'S1 Teknik Elektro',
             'batch' => '2024',
-            'photo_path' => 'images/pengurus/hosea.webp',
+            'photo_path' => 'images/pengurus/hosea-2026.webp',
             'order' => 1,
         ]);
 
@@ -60,50 +60,50 @@ class MemberSeeder extends Seeder
 
         // Level 3: Sekretaris & Bendahara (parent ke Wakil Internal)
         Member::create([
-            'name' => 'Natan Setiabudi',
+            'name' => 'Achmad Raffa Adhiyaksa',
             'position' => 'Sekretaris 1',
             'level' => 3,
             'parent_id' => $wakilInternal->id,
             'division_id' => null,
-            'study_program' => 'S1 Teknik Elektro',
-            'batch' => '2023',
-            'photo_path' => 'images/avatar-placeholder.svg',
+            'study_program' => 'S1 Informatika',
+            'batch' => '2024',
+            'photo_path' => 'images/pengurus/raffa.webp',
             'order' => 1,
         ]);
 
         Member::create([
-            'name' => 'Serly Marleny',
+            'name' => 'Almer Zakie Anwary',
             'position' => 'Sekretaris 2',
             'level' => 3,
             'parent_id' => $wakilInternal->id,
             'division_id' => null,
-            'study_program' => 'S1 Teknik Elektro',
-            'batch' => '2023',
-            'photo_path' => 'images/avatar-placeholder.svg',
+            'study_program' => 'S1 Teknik Telekomunikasi',
+            'batch' => '2024',
+            'photo_path' => 'images/pengurus/almer.webp',
             'order' => 2,
         ]);
 
         Member::create([
-            'name' => 'Muhammad Luthfi Tukhfattur Romadhoni',
+            'name' => 'Muhammad Daffa Athaillah',
             'position' => 'Bendahara 1',
             'level' => 3,
             'parent_id' => $wakilInternal->id,
             'division_id' => null,
-            'study_program' => 'S1 Sistem Informasi',
-            'batch' => '2023',
-            'photo_path' => 'images/avatar-placeholder.svg',
+            'study_program' => 'S1 Teknik Telekomunikasi',
+            'batch' => '2025',
+            'photo_path' => 'images/pengurus/daffa.webp',
             'order' => 3,
         ]);
 
         Member::create([
-            'name' => 'Ersha Anandita Larasati',
+            'name' => 'Zieta Khania Putri',
             'position' => 'Bendahara 2',
             'level' => 3,
             'parent_id' => $wakilInternal->id,
             'division_id' => null,
             'study_program' => 'S1 Teknik Elektro',
-            'batch' => '2023',
-            'photo_path' => 'images/avatar-placeholder.svg',
+            'batch' => '2024',
+            'photo_path' => 'images/pengurus/zieta.webp',
             'order' => 4,
         ]);
 
@@ -121,38 +121,38 @@ class MemberSeeder extends Seeder
         ]);
 
         Member::create([
-            'name' => 'Aldora Rian Perdana',
+            'name' => 'Khulafa Arrasyid',
             'position' => 'Koordinator Divisi Sistem',
             'level' => 4,
             'parent_id' => $kapten->id, // Koordinator langsung di bawah Kapten
             'division_id' => $divSistem?->id,
-            'study_program' => 'S1 Teknik Telekomunikasi',
-            'batch' => '2023',
-            'photo_path' => 'images/koor-sistem.webp',
+            'study_program' => 'S1 Teknik Elektro',
+            'batch' => '2025',
+            'photo_path' => 'images/pengurus/khulafa.webp',
             'order' => 2,
         ]);
 
         Member::create([
-            'name' => 'Azky Fadhel Ahmad',
+            'name' => 'Azriel Khoerudin',
             'position' => 'Koordinator Divisi Ground Control Station',
             'level' => 4,
             'parent_id' => $kapten->id, // Koordinator langsung di bawah Kapten
             'division_id' => $divGcs?->id,
             'study_program' => 'S1 Teknik Telekomunikasi',
-            'batch' => '2023',
-            'photo_path' => 'images/koor-gcs.webp',
+            'batch' => '2025',
+            'photo_path' => 'images/pengurus/azriel.webp',
             'order' => 3,
         ]);
 
         Member::create([
-            'name' => 'Darvesh Gladwin Musyaffa',
+            'name' => 'Afif Afsaruddin Al Arofie',
             'position' => 'Koordinator Divisi Non-Technical',
             'level' => 4,
             'parent_id' => $kapten->id, // Koordinator langsung di bawah Kapten
             'division_id' => $divNonTech?->id,
             'study_program' => 'S1 Sistem Informasi',
-            'batch' => '2023',
-            'photo_path' => 'images/koor-nontech.webp',
+            'batch' => '2024',
+            'photo_path' => 'images/pengurus/afif.webp',
             'order' => 4,
         ]);
     }
