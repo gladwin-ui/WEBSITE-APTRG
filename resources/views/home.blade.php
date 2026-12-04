@@ -13,10 +13,7 @@
         <!-- Video Hero Text -->
         <div data-hero-fade class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 pt-20 w-full text-left">
             <div class="max-w-3xl">
-                <span class="reveal reveal-up inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/90">
-                    <span class="h-1.5 w-1.5 rounded-full bg-primary animate-pulse"></span> Telkom University &middot; Sejak {{ $profile?->founded_year ?? 2013 }}
-                </span>
-                <h1 data-split="0.15" class="mt-6 text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-[1.02]">
+                <h1 data-split="0.15" class="text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-[1.02]">
                     Aeromodelling &amp; Payload Telemetry Research Group
                 </h1>
                 <p class="reveal reveal-up d-3 mt-7 text-lg sm:text-xl font-medium text-white">

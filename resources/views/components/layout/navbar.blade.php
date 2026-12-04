@@ -22,8 +22,10 @@
             : 'max-w-6xl bg-black/40 border-white/15 backdrop-blur-sm'">
 
         <!-- Logo -->
-        <a href="{{ route('home') }}" class="flex items-center pl-1 pr-3">
-            <img decoding="async" src="{{ asset('images/logo-aptrg-tulisan.png') }}" alt="APTRG" width="532" height="120" class="h-9 w-auto">
+        <a href="{{ route('home') }}" class="flex items-center gap-3 pl-1 pr-3">
+            <img decoding="async" src="{{ asset('images/logo-aptrg-tulisan.png') }}" alt="APTRG" width="532" height="120" class="h-8 sm:h-9 w-auto">
+            <span class="h-7 w-px bg-white/25" aria-hidden="true"></span>
+            <img decoding="async" src="{{ asset('images/logo-telkom-putih.png') }}" alt="Telkom University" width="131" height="160" class="h-9 sm:h-10 w-auto">
         </a>
 
         <!-- Tautan desktop -->

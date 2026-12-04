@@ -1,5 +1,5 @@
 <x-layout.app title="Struktur Kepengurusan">
-    <x-page-hero eyebrow="Kepengurusan" title="Struktur Organisasi"
+    <x-page-hero title="Struktur Organisasi"
                  subtitle="Orang-orang di balik setiap penerbangan APTRG."
                  image="images/bg-tim-lomba.webp">
         <div class="flex flex-wrap gap-4">

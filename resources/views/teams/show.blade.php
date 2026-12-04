@@ -1,6 +1,6 @@
 <x-layout.app :title="$team->team_name">
     <!-- HEADER: banner foto, seragam dengan halaman lain -->
-    <x-page-hero :eyebrow="'Tim Lomba · ' . $team->krti_division" :title="$team->team_name"
+    <x-page-hero :title="$team->team_name"
                  :subtitle="$team->tagline ? '“' . $team->tagline . '”' : null"
                  image="images/bg-tim-lomba.webp">
         <div class="flex flex-wrap items-center gap-3">

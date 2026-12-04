@@ -1,6 +1,6 @@
 <x-layout.app title="Tim Lomba">
 
-<x-page-hero :eyebrow="$teams->count() . ' Tim · KRTI & TEKNOFEST'" title="Tim Lomba APTRG"
+<x-page-hero title="Tim Lomba APTRG"
              subtitle="Wahana terbang otonom yang mewakili Telkom University. Arahkan atau klik untuk menjelajahi tiap tim."
              image="images/bg-tim-lomba.webp" />
 

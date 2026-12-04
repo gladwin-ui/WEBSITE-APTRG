@@ -9,7 +9,7 @@
 @endphp
 
 <x-layout.app title="Prestasi Laboratorium">
-    <x-page-hero eyebrow="Hall of Fame" title="Prestasi Laboratorium"
+    <x-page-hero title="Prestasi Laboratorium"
                  subtitle="Jejak penghargaan dan pencapaian kebanggaan APTRG di tingkat Nasional maupun Internasional."
                  image="images/foto-bersama.jpg">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl">

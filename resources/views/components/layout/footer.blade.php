@@ -8,6 +8,8 @@
             {{-- Col 1: Logo, Tagline, & Social Media --}}
             <div class="flex flex-col items-center md:items-start space-y-4">
                 <div class="flex items-center space-x-3 justify-center md:justify-start">
+                    <img loading="lazy" decoding="async" src="{{ asset('images/logo-telkom-putih.png') }}" alt="Telkom University" width="131" height="160" class="h-14 w-auto">
+                    <span class="h-10 w-px bg-white/20" aria-hidden="true"></span>
                     <img loading="lazy" decoding="async" src="{{ asset('images/logo-aptrg.svg') }}" alt="APTRG Logo" class="h-14 w-14 object-contain">
                     <div class="text-left">
                         <h2 class="text-lg font-black tracking-widest uppercase text-white">APTRG</h2>
