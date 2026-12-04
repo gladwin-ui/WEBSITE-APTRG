@@ -109,14 +109,14 @@ class MemberSeeder extends Seeder
 
         // Level 4: Koordinator Divisi (parent ke Wakil Eksternal)
         Member::create([
-            'name' => 'Alfian Maulana Surya Prastowo',
+            'name' => 'M Alfarizi',
             'position' => 'Koordinator Divisi Mekanik',
             'level' => 4,
             'parent_id' => $kapten->id, // Koordinator langsung di bawah Kapten
             'division_id' => $divMekanik?->id,
-            'study_program' => 'S1 Teknik Elektro',
-            'batch' => '2023',
-            'photo_path' => 'images/koor-mekanik.webp',
+            'study_program' => 'S1 Teknik Komputer',
+            'batch' => '2024',
+            'photo_path' => 'images/pengurus/alfarizi.webp',
             'order' => 1,
         ]);
 
