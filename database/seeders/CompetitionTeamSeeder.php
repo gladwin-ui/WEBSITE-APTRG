@@ -56,10 +56,10 @@ class CompetitionTeamSeeder extends Seeder
                 'roster' => [
                     ['name' => 'Mohamad Alfarizi', 'role' => 'Ketua Tim FW', 'division' => 'Mekanik', 'study_program' => 'S1 Teknik Komputer', 'batch' => '2024', 'photo' => 'images/tim/fw/alfarizi.webp'],
                     ['name' => 'Muhammad Daffa Athaillah', 'division' => 'Mekanik', 'study_program' => 'S1 Teknik Telekomunikasi', 'batch' => '2025', 'photo' => 'images/tim/fw/daffa.webp'],
-                    ['name' => 'Zieta Khania Putri', 'division' => 'Sistem', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2024', 'photo' => 'images/tim/fw/zieta.webp'],
+                    ['name' => 'Zieta Khania Putri', 'division' => 'Sistem', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2024', 'photo' => 'images/tim/fw/wafa.webp'],
                     ['name' => 'Deandre Sulthan Mangaraja Siregar', 'division' => 'Sistem', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2025', 'photo' => 'images/tim/fw/deandre.webp'],
                     ['name' => 'Mirza Zulfadhli Amin', 'division' => 'GCS', 'study_program' => 'S1 Informatika', 'batch' => '2025', 'photo' => 'images/tim/fw/mirza.webp'],
-                    ['name' => 'Wafa Nur Azizah', 'division' => 'Non-Technical', 'study_program' => 'S1 Desain Produk', 'batch' => '2025', 'photo' => 'images/tim/fw/wafa.webp'],
+                    ['name' => 'Wafa Nur Azizah', 'division' => 'Non-Technical', 'study_program' => 'S1 Desain Produk', 'batch' => '2025', 'photo' => 'images/tim/fw/zieta.webp'],
                 ],
                 'logo_path' => 'images/logo-bangau.svg',
                 'image_path' => 'images/tim/bangau.webp',
