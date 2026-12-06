@@ -108,7 +108,7 @@
                     <article class="reveal reveal-up d-1 group relative isolate mb-6 grid overflow-hidden rounded-[2rem] bg-surface shadow-xl shadow-black/5 ring-1 ring-line md:grid-cols-5 hover:ring-primary transition-shadow duration-500 hover:shadow-[0_30px_80px_-30px_rgba(193,18,31,.8)]">
                         <div class="relative aspect-[4/5] md:aspect-auto md:col-span-2 md:min-h-[28rem] overflow-hidden bg-[#1a0306]">
                             <img loading="lazy" decoding="async" src="{{ asset($lead['photo']) }}" alt="{{ $lead['name'] }}"
-                                 class="absolute inset-0 h-full w-full object-cover object-top will-change-transform [backface-visibility:hidden] transition-transform duration-[1.2s] group-hover:scale-105">
+                                 class="absolute inset-0 h-full w-full object-cover object-top">
                         </div>
                         <div class="relative md:col-span-3 flex flex-col justify-center p-8 sm:p-12">
                             <span class="text-outline pointer-events-none absolute right-6 top-4 hidden max-w-[60%] text-right font-display text-3xl lg:text-4xl font-bold leading-none text-primary/20 md:block" aria-hidden="true">{{ $team->krti_division }}</span>
@@ -125,7 +125,7 @@
                     @foreach ($members as $person)
                         <article class="reveal reveal-up d-{{ min($loop->iteration, 6) }} group relative isolate aspect-[3/4] overflow-hidden rounded-3xl bg-[#1a0306] ring-1 ring-line transition-shadow duration-500 hover:ring-primary hover:shadow-[0_20px_60px_-20px_rgba(193,18,31,.7)]">
                             <img src="{{ asset($person['photo']) }}" alt="{{ $person['name'] }}" loading="lazy" decoding="async" width="600" height="800"
-                                 class="absolute inset-0 h-full w-full object-cover object-top will-change-transform [backface-visibility:hidden] transition-transform duration-[1.2s] ease-out group-hover:scale-105">
+                                 class="absolute inset-0 h-full w-full object-cover object-top">
                             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
                             <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
                                 <span class="text-[10px] font-bold uppercase tracking-[.2em] text-primary">{{ $person['division'] }}</span>
