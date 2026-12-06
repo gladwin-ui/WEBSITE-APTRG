@@ -1,16 +1,6 @@
-@php
-    // Warna medali menurut peringkat
-    $medal = fn (string $rank) => match (true) {
-        str_starts_with($rank, 'Juara 1') => ['bg-amber-400 text-amber-950', 'ring-amber-300'],
-        str_starts_with($rank, 'Juara 2') => ['bg-slate-300 text-slate-900', 'ring-slate-200'],
-        str_starts_with($rank, 'Juara 3') => ['bg-orange-700 text-white', 'ring-orange-400'],
-        default => ['bg-primary text-white', 'ring-primary/40'],
-    };
-@endphp
-
-<x-layout.app title="Prestasi Laboratorium" description="Daftar prestasi APTRG Telkom University di KRTI, TEKNOFEST, KOMURINDO, dan kompetisi UAV nasional maupun internasional.">
+<x-layout.app title="Prestasi Laboratorium" description="Daftar prestasi APTRG Telkom University sejak 2013 di Kontes Robot Terbang Indonesia (KRTI), KOMURINDO, dan KOMBAT.">
     <x-page-hero title="Prestasi Laboratorium"
-                 subtitle="Jejak penghargaan dan pencapaian kebanggaan APTRG di tingkat Nasional maupun Internasional."
+                 subtitle="Jejak penghargaan dan pencapaian kebanggaan APTRG di tingkat nasional sejak 2013."
                  image="images/foto-bersama.jpg">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl">
             @foreach ($stats as $s)
@@ -75,38 +65,36 @@
 
                         <div class="flex flex-col gap-8 md:grid md:grid-cols-2 md:gap-x-16">
                             @foreach ($items as $ach)
-                                @php [$medalCls, $ringCls] = $medal($ach->rank); $left = $loop->odd; @endphp
+                                @php $left = $loop->odd; @endphp
                                 <div data-ach data-year="{{ $y }}" data-comp="{{ $ach->competition }}"
                                      x-show="show('{{ $y }}', @js($ach->competition))" x-transition.duration.300ms
                                      class="relative pl-14 md:pl-0 {{ $left ? 'md:col-start-1' : 'md:col-start-2 md:mt-16' }}">
                                     {{-- Titik pada garis (mobile: kiri; desktop: di garis tengah) --}}
-                                    <span class="absolute left-5 top-7 -translate-x-1/2 {{ $left ? 'md:left-auto md:-right-8 md:translate-x-1/2' : 'md:-left-8' }} h-4 w-4 rounded-full bg-surface border-4 border-primary z-10" aria-hidden="true"></span>
+                                    <span class="absolute left-5 top-9 -translate-x-1/2 {{ $left ? 'md:left-auto md:-right-8 md:translate-x-1/2' : 'md:-left-8' }} h-4 w-4 rounded-full bg-surface border-4 border-primary z-10" aria-hidden="true"></span>
 
-                                    <article class="reveal {{ $left ? 'reveal-left' : 'reveal-right' }} group lift relative rounded-2xl border border-line bg-surface p-6 hover:border-primary">
-                                        <div class="flex items-start gap-4">
-                                            <span class="flex-shrink-0 grid place-items-center w-12 h-12 rounded-full ring-4 {{ $medalCls }} {{ $ringCls }} transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" aria-hidden="true">
-                                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5.166 2.621v.858c-1.035.148-2.059.33-3.071.543a.75.75 0 0 0-.584.859 6.753 6.753 0 0 0 6.138 5.6 6.73 6.73 0 0 0 2.743 1.346A6.707 6.707 0 0 1 9.279 15H8.54c-1.036 0-1.875.84-1.875 1.875V19.5h-.75a2.25 2.25 0 0 0-2.25 2.25c0 .414.336.75.75.75h15a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-2.25-2.25h-.75v-2.625c0-1.036-.84-1.875-1.875-1.875h-.739a6.706 6.706 0 0 1-1.112-3.173 6.73 6.73 0 0 0 2.743-1.347 6.753 6.753 0 0 0 6.139-5.6.75.75 0 0 0-.585-.858 47.077 47.077 0 0 0-3.07-.543V2.62a.75.75 0 0 0-.658-.744 49.798 49.798 0 0 0-6.093-.377c-2.063 0-4.096.128-6.093.377a.75.75 0 0 0-.657.744Zm0 2.629c0 1.196.312 2.32.857 3.294A5.266 5.266 0 0 1 3.16 5.337a45.6 45.6 0 0 1 2.006-.343v.256Zm13.5 0v-.256c.674.1 1.343.214 2.006.343a5.265 5.265 0 0 1-2.863 3.207 6.72 6.72 0 0 0 .857-3.294Z" clip-rule="evenodd"/></svg>
-                                            </span>
-                                            <div class="min-w-0">
-                                                <div class="flex flex-wrap items-center gap-2">
-                                                    <span class="rounded-md bg-ink px-2 py-0.5 text-[11px] font-bold text-white">{{ $ach->competition }}</span>
-                                                    <span class="rounded-md border border-line px-2 py-0.5 text-[11px] font-bold uppercase {{ $ach->level === 'Internasional' ? 'text-primary border-primary/40' : 'text-body' }}">{{ $ach->level }}</span>
+                                    <article class="reveal {{ $left ? 'reveal-left' : 'reveal-right' }} group lift relative overflow-hidden rounded-2xl border border-line bg-surface hover:border-primary">
+                                        {{-- Garis aksen & angka tahun samar sebagai latar --}}
+                                        <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-primary/60 to-transparent" aria-hidden="true"></span>
+                                        <span class="pointer-events-none absolute -right-2 -top-5 font-display text-7xl font-black text-ink/[0.04] transition-colors duration-500 group-hover:text-primary/10" aria-hidden="true">{{ $y }}</span>
+
+                                        <div class="relative p-6">
+                                            <div class="flex items-start gap-4">
+                                                <x-achievement-medal :rank="$ach->rank" class="transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" />
+                                                <div class="min-w-0 pt-0.5">
+                                                    <div class="flex flex-wrap items-center gap-2">
+                                                        <span class="rounded-md bg-ink px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">{{ $ach->competition }}</span>
+                                                        <span class="text-[11px] font-bold uppercase tracking-wider text-primary">{{ $ach->rank }}</span>
+                                                    </div>
+                                                    <h3 class="mt-2 text-lg font-extrabold text-ink leading-snug">{{ $ach->title }}</h3>
                                                 </div>
-                                                <h3 class="mt-2 text-lg font-extrabold text-ink leading-snug">{{ $ach->title }}</h3>
-                                                <p class="mt-1 text-sm font-semibold text-primary">{{ $ach->rank }} &bull; {{ $ach->category }}</p>
                                             </div>
-                                        </div>
-                                        <p class="mt-4 text-sm text-body leading-relaxed">{{ $ach->description }}</p>
-
-                                        <div class="mt-5 flex items-center justify-between border-t border-line pt-4">
-                                            @if ($ach->competitionTeam)
-                                                <a href="{{ route('teams.show', $ach->competitionTeam->slug) }}" class="nudge-link inline-flex items-center gap-2 text-xs font-bold text-ink hover:text-primary">
-                                                    <img src="{{ asset($ach->competitionTeam->logo_path) }}" alt="" class="h-7 w-7 rounded object-contain" loading="lazy">
-                                                    Tim {{ $ach->competitionTeam->team_name }} <span class="nudge">&rarr;</span>
-                                                </a>
-                                            @else
-                                                <span class="text-xs font-bold text-body">Tim APTRG</span>
+                                            @if ($ach->description)
+                                                <p class="mt-4 text-sm text-body leading-relaxed">{{ $ach->description }}</p>
                                             @endif
+
+                                            <div class="mt-5 border-t border-dashed border-line pt-4">
+                                                <x-achievement-team :achievement="$ach" />
+                                            </div>
                                         </div>
                                     </article>
                                 </div>

@@ -43,7 +43,7 @@ class CompetitionTeamController extends Controller
 
     public function show(string $slug): View
     {
-        $team = CompetitionTeam::with('achievements')->where('slug', $slug)->firstOrFail();
+        $team = CompetitionTeam::with(['achievements' => fn ($q) => $q->orderByDesc('year')])->where('slug', $slug)->firstOrFail();
 
         return view('teams.show', compact('team'));
     }

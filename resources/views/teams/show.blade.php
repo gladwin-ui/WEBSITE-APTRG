@@ -43,18 +43,19 @@
                     {{-- Prestasi Tim Ini --}}
                     <x-card class="p-8">
                         <x-section-heading title="Prestasi Tim {{ $team->team_name }}" />
-                        @if ($team->achievements->count() > 0)
-                            <div class="space-y-4">
+                        @if ($team->achievements->isNotEmpty())
+                            <ol class="relative space-y-3 before:absolute before:left-5 before:top-2 before:bottom-2 before:w-px before:bg-line">
                                 @foreach ($team->achievements as $ach)
-                                    <div class="border border-line rounded p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                        <div>
-                                            <h4 class="font-bold text-ink">{{ $ach->title }}</h4>
-                                            <p class="text-xs text-body mt-1">{{ $ach->category }} &bull; {{ $ach->level }}</p>
+                                    <li class="group relative flex items-center gap-4 rounded-xl border border-line bg-surface p-3 pr-4 transition-colors hover:border-primary hover:bg-primary-light/40">
+                                        <x-achievement-medal :rank="$ach->rank" size="sm" class="z-10" />
+                                        <div class="min-w-0 flex-1">
+                                            <h4 class="font-bold text-ink leading-snug">{{ $ach->title }}</h4>
+                                            <p class="mt-0.5 text-xs font-semibold text-body">{{ $ach->competition }} &bull; {{ $ach->teamName() }}</p>
                                         </div>
-                                        <x-badge color="red">{{ $ach->rank }}</x-badge>
-                                    </div>
+                                        <span class="flex-shrink-0 rounded-full bg-ink px-3 py-1 font-display text-sm font-bold text-white">{{ $ach->year }}</span>
+                                    </li>
                                 @endforeach
-                            </div>
+                            </ol>
                         @else
                             <p class="text-sm text-body">Belum ada data prestasi khusus yang tercatat untuk tim ini.</p>
                         @endif

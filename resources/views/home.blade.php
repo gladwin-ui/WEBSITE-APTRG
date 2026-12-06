@@ -195,8 +195,10 @@
                         <span class="absolute -right-3 -top-6 text-8xl font-black text-ink/5 transition-colors group-hover:text-primary/15">{{ $a->year }}</span>
                         <span class="relative inline-block rounded-md bg-primary px-2 py-0.5 text-[11px] font-bold text-white">{{ $a->competition }} {{ $a->year }}</span>
                         <h3 class="relative mt-4 text-lg font-extrabold leading-snug">{{ $a->title }}</h3>
-                        <p class="relative mt-2 text-sm text-body leading-relaxed">{{ Str::limit($a->description, 100) }}</p>
-                        <p class="relative mt-4 text-xs font-bold text-primary">{{ $a->competitionTeam?->team_name ? 'Tim ' . $a->competitionTeam->team_name : 'Tim APTRG' }} &bull; {{ $a->level }}</p>
+                        @if ($a->description)
+                            <p class="relative mt-2 text-sm text-body leading-relaxed">{{ Str::limit($a->description, 100) }}</p>
+                        @endif
+                        <p class="relative mt-4 text-xs font-bold text-primary">{{ $a->teamName() }} &bull; {{ $a->level }}</p>
                     </a>
                 @endforeach
             </div>
