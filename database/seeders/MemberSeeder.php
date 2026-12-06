@@ -109,14 +109,14 @@ class MemberSeeder extends Seeder
 
         // Level 4: Koordinator Divisi (parent ke Wakil Eksternal)
         Member::create([
-            'name' => 'M Alfarizi',
+            'name' => 'Mohamad Alfarizi',
             'position' => 'Koordinator Divisi Mekanik',
             'level' => 4,
             'parent_id' => $kapten->id, // Koordinator langsung di bawah Kapten
             'division_id' => $divMekanik?->id,
             'study_program' => 'S1 Teknik Komputer',
             'batch' => '2024',
-            'photo_path' => 'images/pengurus/alfarizi.webp',
+            'photo_path' => 'images/pengurus/alfarizi-2026.webp',
             'order' => 1,
         ]);
 
@@ -145,7 +145,7 @@ class MemberSeeder extends Seeder
         ]);
 
         Member::create([
-            'name' => 'Afif Afsaruddin Al Arofie',
+            'name' => 'Ahmad `Afif Afsaruddin Al `Arofie',
             'position' => 'Koordinator Divisi Non-Technical',
             'level' => 4,
             'parent_id' => $kapten->id, // Koordinator langsung di bawah Kapten
