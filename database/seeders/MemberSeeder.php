@@ -54,7 +54,7 @@ class MemberSeeder extends Seeder
             'division_id' => null,
             'study_program' => 'S1 Teknik Telekomunikasi',
             'batch' => '2024',
-            'photo_path' => 'images/pengurus/aditya-2026.webp',
+            'photo_path' => 'images/pengurus/aditya-iqbal.webp',
             'order' => 2,
         ]);
 
