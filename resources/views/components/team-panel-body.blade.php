@@ -53,7 +53,7 @@
 
             <a href="{{ route('teams.show', $team->slug) }}"
                class="group/cta mt-7 inline-flex items-center gap-3 rounded-full bg-primary pl-6 pr-2 py-2 text-sm font-semibold text-white shadow-lg shadow-primary/40 transition-colors hover:bg-primary-dark">
-                Lihat Misi &amp; Spesifikasi
+                Lihat Detail Tim
                 <span class="grid h-8 w-8 place-items-center rounded-full bg-white text-primary transition-transform duration-300 group-hover/cta:-rotate-45">&rarr;</span>
             </a>
         </div>

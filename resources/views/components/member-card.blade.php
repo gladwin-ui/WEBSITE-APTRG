@@ -16,6 +16,7 @@
     @endif
 
     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-primary/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
 
     <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6">
         {{-- rounded-md (bukan pil): jabatan panjang bisa turun baris tanpa bentuk aneh/menabrak nama --}}

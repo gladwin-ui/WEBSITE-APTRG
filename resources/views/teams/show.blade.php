@@ -109,6 +109,7 @@
                         <div class="relative aspect-[4/5] md:aspect-auto md:col-span-2 md:min-h-[28rem] overflow-hidden bg-[#1a0306]">
                             <img loading="lazy" decoding="async" src="{{ asset($lead['photo']) }}" alt="{{ $lead['name'] }}"
                                  class="absolute inset-0 h-full w-full object-cover object-top">
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
                         </div>
                         <div class="relative md:col-span-3 flex flex-col justify-center p-8 sm:p-12">
                             <span class="text-outline pointer-events-none absolute right-6 top-4 hidden max-w-[60%] text-right font-display text-3xl lg:text-4xl font-bold leading-none text-primary/20 md:block" aria-hidden="true">{{ $team->krti_division }}</span>
@@ -116,6 +117,7 @@
                             <h3 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.02]">{{ $lead['name'] }}</h3>
                             <p class="mt-4 text-body">{{ $lead['study_program'] }} &bull; Angkatan {{ $lead['batch'] }}</p>
                             <p class="mt-1 text-sm font-semibold text-primary">Divisi {{ $lead['division'] }}</p>
+                            <span class="mt-6 block h-1 w-12 rounded-full bg-primary transition-[width] duration-500 ease-out group-hover:w-28" aria-hidden="true"></span>
                         </div>
                     </article>
                 @endforeach
@@ -127,7 +129,9 @@
                             <img src="{{ asset($person['photo']) }}" alt="{{ $person['name'] }}" loading="lazy" decoding="async" width="600" height="800"
                                  class="absolute inset-0 h-full w-full object-cover object-top">
                             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
-                            <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-primary/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+                            <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5 transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+                                <span class="mb-2.5 block h-0.5 w-6 rounded-full bg-primary transition-[width] duration-500 ease-out group-hover:w-12" aria-hidden="true"></span>
                                 <span class="text-[10px] font-bold uppercase tracking-[.2em] text-primary">{{ $person['division'] }}</span>
                                 <h4 class="mt-1.5 font-display text-base sm:text-xl font-bold leading-tight text-white">{{ $person['name'] }}</h4>
                                 <p class="mt-1 text-xs text-white/70">{{ $person['study_program'] }} &bull; {{ $person['batch'] }}</p>
