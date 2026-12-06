@@ -27,7 +27,7 @@ class CompetitionTeamSeeder extends Seeder
                     'Endurance' => '12 menit',
                 ],
                 'roster' => [
-                    ['name' => 'Lalu Muhammad Albin Nafasya', 'role' => 'Ketua Tim RP', 'division' => 'Sistem', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2025', 'photo' => 'images/tim/rp/lalu.webp'],
+                    ['name' => 'Lalu Muhammad Albin Nafasya', 'role' => 'Ketua Tim Racing Plane', 'division' => 'Sistem', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2025', 'photo' => 'images/tim/rp/lalu.webp'],
                     ['name' => 'Ninno Fathan A.R.', 'division' => 'Sistem', 'study_program' => 'S1 Teknik Telekomunikasi', 'batch' => '2024', 'photo' => 'images/tim/rp/ninno.webp'],
                     ['name' => 'Naufal Fadhilah Halimawan', 'division' => 'Mekanik', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2024', 'photo' => 'images/tim/rp/naufal.webp'],
                     ['name' => 'Hosea Fransiskus Sinambela', 'division' => 'Mekanik', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2024', 'photo' => 'images/tim/rp/hosea.webp'],
@@ -54,7 +54,7 @@ class CompetitionTeamSeeder extends Seeder
                     'Endurance' => '45 menit',
                 ],
                 'roster' => [
-                    ['name' => 'Mohamad Alfarizi', 'role' => 'Ketua Tim FW', 'division' => 'Mekanik', 'study_program' => 'S1 Teknik Komputer', 'batch' => '2024', 'photo' => 'images/tim/fw/alfarizi.webp'],
+                    ['name' => 'Mohamad Alfarizi', 'role' => 'Ketua Tim Fixed Wing', 'division' => 'Mekanik', 'study_program' => 'S1 Teknik Komputer', 'batch' => '2024', 'photo' => 'images/tim/fw/alfarizi.webp'],
                     ['name' => 'Muhammad Daffa Athaillah', 'division' => 'Mekanik', 'study_program' => 'S1 Teknik Telekomunikasi', 'batch' => '2025', 'photo' => 'images/tim/fw/daffa.webp'],
                     ['name' => 'Zieta Khania Putri', 'division' => 'Sistem', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2024', 'photo' => 'images/tim/fw/wafa.webp'],
                     ['name' => 'Deandre Sulthan Mangaraja Siregar', 'division' => 'Sistem', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2025', 'photo' => 'images/tim/fw/deandre.webp'],
@@ -82,7 +82,7 @@ class CompetitionTeamSeeder extends Seeder
                     'Endurance' => '90 menit',
                 ],
                 'roster' => [
-                    ['name' => 'David Samuel Bowakh', 'role' => 'Ketua Tim LELA', 'division' => 'Mekanik', 'study_program' => 'S1 Teknik Telekomunikasi', 'batch' => '2025', 'photo' => 'images/tim/lela/david.webp'],
+                    ['name' => 'David Samuel Bowakh', 'role' => 'Ketua Tim Long Endurance Low Altitude', 'division' => 'Mekanik', 'study_program' => 'S1 Teknik Telekomunikasi', 'batch' => '2025', 'photo' => 'images/tim/lela/david.webp'],
                     ['name' => 'Muhammad Sulthon Aulia', 'division' => 'Mekanik', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2024', 'photo' => 'images/tim/lela/sulthon.webp'],
                     ['name' => 'Muhammad Khulafa Arrasyid', 'division' => 'Sistem', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2025', 'photo' => 'images/tim/lela/khulafa.webp'],
                     ['name' => 'Achmad Raffa Adhiyaksa', 'division' => 'GCS', 'study_program' => 'S1 Informatika', 'batch' => '2024', 'photo' => 'images/tim/lela/raffa.webp'],

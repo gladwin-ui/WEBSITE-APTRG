@@ -3,10 +3,10 @@
 {{-- Kartu foto besar ala Tim Lomba: foto penuh, info di bawah; di desktop panel melebar saat di-hover --}}
 @php $hasPhoto = $member->photo_path && ! str_contains($member->photo_path, 'avatar-placeholder'); @endphp
 
-<article {{ $attributes->merge(['class' => 'group relative overflow-hidden rounded-3xl bg-[#1a0306] ring-1 ring-white/10 hover:ring-primary hover:shadow-[0_20px_60px_-20px_rgba(193,18,31,.7)]']) }}>
+<article {{ $attributes->merge(['class' => 'group relative isolate overflow-hidden rounded-3xl bg-[#1a0306] ring-1 ring-white/10 hover:ring-primary hover:shadow-[0_20px_60px_-20px_rgba(193,18,31,.7)]']) }}>
     @if ($hasPhoto)
         <img src="{{ asset($member->photo_path) }}" alt="{{ $member->name }}" loading="lazy" decoding="async"
-             class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[1.2s] ease-out group-hover:scale-105">
+             class="absolute inset-0 h-full w-full object-cover object-top will-change-transform [backface-visibility:hidden] transition-transform duration-[1.2s] ease-out group-hover:scale-105">
     @else
         {{-- Tanpa foto: latar merah gelap dengan inisial raksasa --}}
         <div class="absolute inset-0 bg-gradient-to-br from-primary via-[#5c0810] to-[#120203]"></div>

@@ -90,8 +90,6 @@
     {{-- ANGGOTA TIM: ketua ditonjolkan ala kartu Kapten (halaman Struktur), anggota pakai kartu foto Struktur --}}
     @if (! empty($team->roster))
         @php
-            // Singkatan divisi KRTI, mis. "Long Endurance Low Altitude" -> "LELA"
-            $code = collect(explode(' ', $team->krti_division))->filter()->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('');
             [$leads, $members] = collect($team->roster)->partition(fn ($p) => ! empty($p['role']));
         @endphp
         <section class="relative bg-canvas py-20 sm:py-28 text-ink overflow-hidden border-t border-line">
@@ -102,18 +100,18 @@
                     <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.25em] text-primary">
                         <span class="h-px w-8 bg-primary"></span> {{ count($team->roster) }} Personel
                     </span>
-                    <h2 data-split="0.08" class="mt-4 text-4xl sm:text-5xl font-bold leading-none">Anggota Tim <span class="text-primary">{{ $code }}</span></h2>
+                    <h2 data-split="0.08" class="mt-4 text-4xl sm:text-5xl font-bold leading-none">Anggota Tim <span class="text-primary">{{ $team->krti_division }}</span></h2>
                     <p class="reveal reveal-up d-1 mt-4 max-w-xl text-body">Orang-orang di balik setiap penerbangan {{ $team->team_name }}.</p>
                 </div>
 
                 @foreach ($leads as $lead)
-                    <article class="reveal reveal-up d-1 group relative mb-6 grid overflow-hidden rounded-[2rem] bg-surface shadow-xl shadow-black/5 ring-1 ring-line md:grid-cols-5 hover:ring-primary transition-shadow duration-500 hover:shadow-[0_30px_80px_-30px_rgba(193,18,31,.8)]">
+                    <article class="reveal reveal-up d-1 group relative isolate mb-6 grid overflow-hidden rounded-[2rem] bg-surface shadow-xl shadow-black/5 ring-1 ring-line md:grid-cols-5 hover:ring-primary transition-shadow duration-500 hover:shadow-[0_30px_80px_-30px_rgba(193,18,31,.8)]">
                         <div class="relative aspect-[4/5] md:aspect-auto md:col-span-2 md:min-h-[28rem] overflow-hidden bg-[#1a0306]">
                             <img loading="lazy" decoding="async" src="{{ asset($lead['photo']) }}" alt="{{ $lead['name'] }}"
-                                 class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[1.2s] group-hover:scale-105">
+                                 class="absolute inset-0 h-full w-full object-cover object-top will-change-transform [backface-visibility:hidden] transition-transform duration-[1.2s] group-hover:scale-105">
                         </div>
                         <div class="relative md:col-span-3 flex flex-col justify-center p-8 sm:p-12">
-                            <span class="text-outline pointer-events-none absolute right-6 top-4 font-display text-7xl font-bold text-primary/20" aria-hidden="true">{{ $code }}</span>
+                            <span class="text-outline pointer-events-none absolute right-6 top-4 hidden max-w-[60%] text-right font-display text-3xl lg:text-4xl font-bold leading-none text-primary/20 md:block" aria-hidden="true">{{ $team->krti_division }}</span>
                             <span class="inline-flex w-max rounded-full bg-primary px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white">{{ $lead['role'] }}</span>
                             <h3 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.02]">{{ $lead['name'] }}</h3>
                             <p class="mt-4 text-body">{{ $lead['study_program'] }} &bull; Angkatan {{ $lead['batch'] }}</p>
@@ -125,9 +123,9 @@
                 {{-- Anggota: kartu foto, nama langsung di atas foto --}}
                 <div class="grid grid-cols-2 gap-3 sm:gap-4 {{ match (true) { $members->count() >= 5 => 'lg:grid-cols-5', $members->count() === 4 => 'lg:grid-cols-4', default => 'lg:grid-cols-3' } }}">
                     @foreach ($members as $person)
-                        <article class="reveal reveal-up d-{{ min($loop->iteration, 6) }} group relative aspect-[3/4] overflow-hidden rounded-3xl bg-[#1a0306] ring-1 ring-line transition-shadow duration-500 hover:ring-primary hover:shadow-[0_20px_60px_-20px_rgba(193,18,31,.7)]">
+                        <article class="reveal reveal-up d-{{ min($loop->iteration, 6) }} group relative isolate aspect-[3/4] overflow-hidden rounded-3xl bg-[#1a0306] ring-1 ring-line transition-shadow duration-500 hover:ring-primary hover:shadow-[0_20px_60px_-20px_rgba(193,18,31,.7)]">
                             <img src="{{ asset($person['photo']) }}" alt="{{ $person['name'] }}" loading="lazy" decoding="async" width="600" height="800"
-                                 class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[1.2s] ease-out group-hover:scale-105">
+                                 class="absolute inset-0 h-full w-full object-cover object-top will-change-transform [backface-visibility:hidden] transition-transform duration-[1.2s] ease-out group-hover:scale-105">
                             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
                             <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
                                 <span class="text-[10px] font-bold uppercase tracking-[.2em] text-primary">{{ $person['division'] }}</span>

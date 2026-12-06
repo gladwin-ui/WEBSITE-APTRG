@@ -26,10 +26,10 @@
                     <span class="h-px flex-1 bg-line"></span>
                 </div>
 
-                <article class="reveal reveal-up d-1 group relative grid overflow-hidden rounded-[2rem] bg-surface shadow-xl shadow-black/5 ring-1 ring-line md:grid-cols-5 hover:ring-primary transition-shadow duration-500 hover:shadow-[0_30px_80px_-30px_rgba(193,18,31,.8)]">
+                <article class="reveal reveal-up d-1 group relative isolate grid overflow-hidden rounded-[2rem] bg-surface shadow-xl shadow-black/5 ring-1 ring-line md:grid-cols-5 hover:ring-primary transition-shadow duration-500 hover:shadow-[0_30px_80px_-30px_rgba(193,18,31,.8)]">
                     <div class="relative aspect-[4/3] md:aspect-auto md:col-span-2 md:min-h-[26rem] overflow-hidden bg-gradient-to-br from-primary via-[#5c0810] to-[#120203]">
                         @if ($hasPhoto)
-                            <img loading="lazy" decoding="async" src="{{ asset($leader->photo_path) }}" alt="{{ $leader->name }}" class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[1.2s] group-hover:scale-105">
+                            <img loading="lazy" decoding="async" src="{{ asset($leader->photo_path) }}" alt="{{ $leader->name }}" class="absolute inset-0 h-full w-full object-cover object-top will-change-transform [backface-visibility:hidden] transition-transform duration-[1.2s] group-hover:scale-105">
                         @else
                             <div class="absolute inset-0 bg-grid opacity-40"></div>
                             <span class="absolute inset-0 grid place-items-center font-display text-[10rem] sm:text-[13rem] font-bold leading-none text-white/15 transition-transform duration-700 group-hover:scale-110" aria-hidden="true">{{ $leader->initials }}</span>
