@@ -90,4 +90,56 @@
             </div>
         </div>
     </section>
+
+    {{-- ANGGOTA TIM: grid foto potret, kolom tengah turun sedikit agar terasa dinamis --}}
+    @if (! empty($team->roster))
+        @php
+            // Singkatan divisi KRTI, mis. "Long Endurance Low Altitude" -> "LELA"
+            $code = collect(explode(' ', $team->krti_division))->filter()->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('');
+        @endphp
+        <section class="relative overflow-hidden bg-[#0d0203] py-20 sm:py-28 text-white">
+            <div class="absolute inset-0 bg-grid opacity-60" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -top-40 left-1/2 h-[32rem] w-[52rem] -translate-x-1/2 rounded-full bg-primary/25 blur-[120px]" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute inset-x-0 top-10 overflow-hidden whitespace-nowrap" aria-hidden="true">
+                <div data-scroll-x="-25" class="text-outline font-display text-[7rem] sm:text-[11rem] font-bold leading-none text-white/[.07]">{{ $team->krti_division }} &bull; {{ $code }} &bull; {{ $team->krti_division }}</div>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.25em] text-primary">
+                            <span class="h-px w-8 bg-primary"></span> Divisi {{ $team->krti_division }}
+                        </span>
+                        <h2 data-split="0.08" class="mt-4 text-4xl sm:text-6xl font-bold leading-none">Anggota Tim <span class="text-primary">{{ $code }}</span></h2>
+                        <p class="reveal reveal-up d-1 mt-4 max-w-xl text-white/60">Orang-orang di balik setiap penerbangan {{ $team->team_name }}.</p>
+                    </div>
+                    <div class="reveal reveal-up d-2 flex items-baseline gap-3 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 backdrop-blur">
+                        <span class="font-display text-4xl font-bold" data-count="{{ count($team->roster) }}">{{ count($team->roster) }}</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-white/60">Personel</span>
+                    </div>
+                </div>
+
+                <div class="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 lg:pb-16">
+                    @foreach ($team->roster as $i => $person)
+                        <div class="{{ $i % 3 === 1 ? 'lg:translate-y-16' : '' }}">
+                            <article class="reveal reveal-up d-{{ ($i % 3) + 1 }} group relative aspect-[3/4] overflow-hidden rounded-3xl bg-[#1a0306] ring-1 ring-white/10 transition-shadow duration-500 hover:ring-primary hover:shadow-[0_24px_70px_-20px_rgba(193,18,31,.75)]">
+                                <img src="{{ asset($person['photo']) }}" alt="{{ $person['name'] }}" loading="lazy" decoding="async" width="600" height="800"
+                                     class="absolute inset-0 h-full w-full object-cover object-top grayscale-[.4] transition duration-[1.2s] ease-out group-hover:scale-105 group-hover:grayscale-0">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+                                <div class="absolute inset-0 bg-gradient-to-tr from-primary/0 to-primary/0 transition-colors duration-700 group-hover:from-primary/30"></div>
+
+                                <span class="text-outline absolute left-4 top-3 font-display text-4xl sm:text-5xl font-bold text-white/40 transition-colors duration-500 group-hover:text-primary" aria-hidden="true">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
+
+                                <div class="absolute inset-x-0 bottom-0 p-4 sm:p-6">
+                                    <span class="inline-block rounded-md bg-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">{{ $person['role'] ?? 'Tim ' . $code }}</span>
+                                    <h3 class="mt-3 font-display text-base sm:text-xl font-bold leading-tight">{{ $person['name'] }}</h3>
+                                    <span class="mt-3 block h-0.5 w-10 bg-primary transition-all duration-700 ease-out group-hover:w-full"></span>
+                                </div>
+                            </article>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
 </x-layout.app>

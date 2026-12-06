@@ -17,6 +17,7 @@ class CompetitionTeam extends Model
         'description',
         'mission_theme',
         'specs',
+        'roster',
         'logo_path',
         'image_path',
         'video_path',
@@ -25,6 +26,7 @@ class CompetitionTeam extends Model
 
     protected $casts = [
         'specs' => 'array',
+        'roster' => 'array',
     ];
 
     public function achievements(): HasMany
