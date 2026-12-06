@@ -119,10 +119,11 @@
                     </div>
                 </div>
 
-                <div class="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+                {{-- flex + justify-center: baris terakhir yang tidak penuh tetap di tengah --}}
+                <div class="mt-14 flex flex-wrap justify-center gap-5 sm:gap-6">
                     @foreach ($team->roster as $i => $person)
                         @php $isLead = ! empty($person['role']); @endphp
-                        <div class="reveal reveal-up d-{{ ($i % 3) + 1 }}">
+                        <div class="reveal reveal-up d-{{ ($i % 3) + 1 }} w-full sm:w-[calc(50%-.75rem)] lg:w-[calc(33.333%-1rem)]">
                         <article class="group relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[1.75rem] bg-[#1a0306] shadow-[0_20px_50px_-25px_rgba(0,0,0,.9)] ring-1 transition-shadow duration-700 ease-[cubic-bezier(.16,1,.3,1)] sm:max-w-none hover:shadow-[0_30px_80px_-30px_rgba(193,18,31,.7)] {{ $isLead ? 'ring-primary/70' : 'ring-white/10 hover:ring-white/25' }}">
                             <img src="{{ asset($person['photo']) }}" alt="{{ $person['name'] }}" loading="lazy" decoding="async" width="600" height="800"
                                  class="absolute inset-0 h-full w-full object-cover object-top scale-[1.01] transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06]">

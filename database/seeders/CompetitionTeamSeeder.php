@@ -26,6 +26,13 @@ class CompetitionTeamSeeder extends Seeder
                     'Kecepatan Maks' => '160 km/jam',
                     'Endurance' => '12 menit',
                 ],
+                'roster' => [
+                    ['name' => 'Lalu Muhammad Albin Nafasya', 'role' => 'Ketua Tim RP', 'division' => 'Sistem', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2025', 'photo' => 'images/tim/rp/lalu.webp'],
+                    ['name' => 'Ninno Fathan A.R.', 'division' => 'Sistem', 'study_program' => 'S1 Teknik Telekomunikasi', 'batch' => '2024', 'photo' => 'images/tim/rp/ninno.webp'],
+                    ['name' => 'Naufal Fadhilah Halimawan', 'division' => 'Mekanik', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2024', 'photo' => 'images/tim/rp/naufal.webp'],
+                    ['name' => 'Hosea Fransiskus Sinambela', 'division' => 'Mekanik', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2024', 'photo' => 'images/tim/rp/hosea.webp'],
+                    ['name' => 'Ahmad `Afif Afsaruddin Al `Arofie', 'division' => 'Non-Technical', 'study_program' => 'S1 Sistem Informasi', 'batch' => '2024', 'photo' => 'images/tim/rp/afif.webp'],
+                ],
                 'logo_path' => 'images/logo-frigate.svg',
                 'image_path' => 'images/tim/frigate.webp',
                 'order' => 1,
