@@ -91,7 +91,7 @@
         </div>
     </section>
 
-    {{-- ANGGOTA TIM: grid foto potret, kolom tengah turun sedikit agar terasa dinamis --}}
+    {{-- ANGGOTA TIM: grid foto potret rata, info di panel kaca bawah --}}
     @if (! empty($team->roster))
         @php
             // Singkatan divisi KRTI, mis. "Long Endurance Low Altitude" -> "LELA"
@@ -119,23 +119,31 @@
                     </div>
                 </div>
 
-                <div class="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 lg:pb-16">
+                <div class="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
                     @foreach ($team->roster as $i => $person)
-                        <div class="{{ $i % 3 === 1 ? 'lg:translate-y-16' : '' }}">
-                            <article class="reveal reveal-up d-{{ ($i % 3) + 1 }} group relative aspect-[3/4] overflow-hidden rounded-3xl bg-[#1a0306] ring-1 ring-white/10 transition-shadow duration-500 hover:ring-primary hover:shadow-[0_24px_70px_-20px_rgba(193,18,31,.75)]">
-                                <img src="{{ asset($person['photo']) }}" alt="{{ $person['name'] }}" loading="lazy" decoding="async" width="600" height="800"
-                                     class="absolute inset-0 h-full w-full object-cover object-top grayscale-[.4] transition duration-[1.2s] ease-out group-hover:scale-105 group-hover:grayscale-0">
-                                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
-                                <div class="absolute inset-0 bg-gradient-to-tr from-primary/0 to-primary/0 transition-colors duration-700 group-hover:from-primary/30"></div>
+                        @php $isLead = ! empty($person['role']); @endphp
+                        <div class="reveal reveal-up d-{{ ($i % 3) + 1 }}">
+                        <article class="group relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[1.75rem] bg-[#1a0306] shadow-[0_20px_50px_-25px_rgba(0,0,0,.9)] ring-1 transition-shadow duration-700 ease-[cubic-bezier(.16,1,.3,1)] sm:max-w-none hover:shadow-[0_30px_80px_-30px_rgba(193,18,31,.7)] {{ $isLead ? 'ring-primary/70' : 'ring-white/10 hover:ring-white/25' }}">
+                            <img src="{{ asset($person['photo']) }}" alt="{{ $person['name'] }}" loading="lazy" decoding="async" width="600" height="800"
+                                 class="absolute inset-0 h-full w-full object-cover object-top scale-[1.01] transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06]">
+                            {{-- Bayangan lembut dari bawah agar teks terbaca tanpa menutupi wajah --}}
+                            <div class="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,.85)_0%,rgba(0,0,0,.35)_30%,transparent_60%)]"></div>
 
-                                <span class="text-outline absolute left-4 top-3 font-display text-4xl sm:text-5xl font-bold text-white/40 transition-colors duration-500 group-hover:text-primary" aria-hidden="true">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                            {{-- Divisi: chip kaca di pojok kanan atas --}}
+                            <span class="absolute right-4 top-4 rounded-full bg-black/30 px-3 py-1 text-[11px] font-semibold tracking-wide text-white ring-1 ring-white/20 backdrop-blur-md">{{ $person['division'] }}</span>
 
-                                <div class="absolute inset-x-0 bottom-0 p-4 sm:p-6">
-                                    <span class="inline-block rounded-md bg-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">{{ $person['role'] ?? 'Tim ' . $code }}</span>
-                                    <h3 class="mt-3 font-display text-base sm:text-xl font-bold leading-tight">{{ $person['name'] }}</h3>
-                                    <span class="mt-3 block h-0.5 w-10 bg-primary transition-all duration-700 ease-out group-hover:w-full"></span>
-                                </div>
-                            </article>
+                            {{-- Info: panel kaca melayang --}}
+                            <div class="absolute inset-x-3 bottom-3 rounded-2xl bg-white/[.08] p-4 ring-1 ring-white/15 backdrop-blur-xl transition-colors duration-700 group-hover:bg-white/[.12] sm:p-5">
+                                <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider {{ $isLead ? 'bg-primary text-white shadow-[0_0_20px_-2px_rgba(193,18,31,.8)]' : 'bg-white/15 text-white/90' }}">
+                                    @if ($isLead)
+                                        <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z"/></svg>
+                                    @endif
+                                    {{ $person['role'] ?? 'Anggota Tim ' . $code }}
+                                </span>
+                                <h3 class="mt-2.5 font-display text-lg font-bold leading-snug text-white">{{ $person['name'] }}</h3>
+                                <p class="mt-1 text-xs text-white/65">{{ $person['study_program'] }} &middot; Angkatan {{ $person['batch'] }}</p>
+                            </div>
+                        </article>
                         </div>
                     @endforeach
                 </div>
