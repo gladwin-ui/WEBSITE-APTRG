@@ -6,7 +6,7 @@
 <article {{ $attributes->merge(['class' => 'group relative isolate overflow-hidden rounded-3xl bg-[#1a0306] ring-1 ring-white/10']) }}>
     @if ($hasPhoto)
         <img src="{{ asset($member->photo_path) }}" alt="{{ $member->name }}" loading="lazy" decoding="async"
-             class="absolute inset-0 h-full w-full object-cover object-top">
+             class="zoom-img absolute inset-0 h-full w-full object-cover object-top">
     @else
         {{-- Tanpa foto: latar merah gelap dengan inisial raksasa --}}
         <div class="absolute inset-0 bg-gradient-to-br from-primary via-[#5c0810] to-[#120203]"></div>

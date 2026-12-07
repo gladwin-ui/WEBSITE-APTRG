@@ -71,6 +71,23 @@ img.img-in { animation: imgIn .6s cubic-bezier(.22,1,.36,1) both; }
     .reveal.lift.is-visible:hover { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease, background-color .35s ease; transition-delay: 0s; }
 }
 
+/* Foto di kartu membesar sangat pelan saat kartu di-hover: <a class="group"> … <img class="zoom-img"> */
+.zoom-img { transition: transform 1.1s cubic-bezier(.22,1,.36,1); will-change: transform; }
+@media (hover: hover) { .group:hover .zoom-img { transform: scale(1.05); } }
+
+/* Garis aksen di label section "tumbuh" dari kiri saat label muncul */
+.reveal > .h-px { transform: scaleX(0); transform-origin: left; transition: transform .9s cubic-bezier(.22,1,.36,1) .2s; }
+.reveal.is-visible > .h-px { transform: none; }
+
+/* Tautan teks dengan garis bawah yang memanjang saat di-hover */
+.link-line { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s cubic-bezier(.22,1,.36,1); padding-bottom: 2px; }
+@media (hover: hover) { .link-line:hover { background-size: 100% 1px; } }
+
+/* Petunjuk scroll di hero: garis tipis dengan kilasan yang turun perlahan */
+.scroll-cue { position: relative; display: block; width: 1px; height: 56px; overflow: hidden; background: rgba(255,255,255,.2); }
+.scroll-cue::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 40%; background: #fff; animation: scrollCue 2.4s cubic-bezier(.65,0,.35,1) infinite; }
+@keyframes scrollCue { from { transform: translateY(-100%); } to { transform: translateY(250%); } }
+
 /* ============ FEEDBACK SENTUH (HP/tablet) ============ */
 .tap { transition: transform .15s ease; }
 @media (hover: none) {
@@ -87,9 +104,13 @@ img.img-in { animation: imgIn .6s cubic-bezier(.22,1,.36,1) both; }
 
 /* ---- FALLBACK: jika JS mati / reduced-motion, konten tetap tampil ---- */
 .no-js .reveal { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+.no-js .reveal > .h-px { transform: none; }
 @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
     .lift:hover { transform: none; }
+    .reveal > .h-px { transform: none !important; }
+    .scroll-cue::after { animation: none; }
+    .group:hover .zoom-img { transform: none; }
 }
 
 /* ============ TRANSISI ANTAR HALAMAN (View Transitions lintas dokumen) ============ */

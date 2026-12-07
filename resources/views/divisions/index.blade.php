@@ -45,7 +45,7 @@
             @php $item = $divisionsData[$loop->index]; @endphp
             {{-- Meniru panel detail desktop: penanda, judul dua baris, deskripsi, tombol --}}
             <a href="{{ $item['href'] }}" class="reveal reveal-up tap group relative block h-80 overflow-hidden rounded-2xl ring-1 ring-white/10">
-                <img src="{{ $item['image'] }}" alt="{{ $d->name }}" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
+                <img src="{{ $item['image'] }}" alt="{{ $d->name }}" loading="lazy" decoding="async" class="zoom-img absolute inset-0 h-full w-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/20"></div>
                 <div class="relative flex h-full flex-col justify-end p-5 text-white">
                     <span class="h-1 w-10 rounded-full bg-primary"></span>

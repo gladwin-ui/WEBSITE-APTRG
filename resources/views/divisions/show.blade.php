@@ -108,10 +108,10 @@
 
     <div class="mt-10 flex flex-wrap justify-center gap-x-4 gap-y-10 sm:gap-x-6">
         @foreach ($personnel as $person)
-            <article class="reveal reveal-up d-{{ min($loop->iteration, 6) }} w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)] {{ $personWidth }}">
+            <article class="reveal reveal-up d-{{ min($loop->iteration, 6) }} group w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)] {{ $personWidth }}">
                 <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#1a0306] ring-1 ring-black/5">
                     <img src="{{ asset($person['photo']) }}" alt="{{ $person['name'] }}" loading="lazy" decoding="async" width="600" height="750"
-                         class="absolute inset-0 h-full w-full object-cover object-top">
+                         class="zoom-img absolute inset-0 h-full w-full object-cover object-top">
                 </div>
                 <h3 class="mt-4 font-display text-base font-bold leading-snug text-ink sm:text-lg">{{ $person['name'] }}</h3>
                 <p class="mt-1 text-xs text-body sm:text-sm">{{ $person['study_program'] }} &middot; {{ $person['batch'] }}</p>
@@ -159,7 +159,7 @@
                 <a href="{{ route('divisions.show', $o->slug) }}"
                    class="reveal reveal-up d-{{ min($loop->iteration, 6) }} tap group relative block h-44 overflow-hidden rounded-2xl border border-white/10">
                     <img loading="lazy" decoding="async" src="{{ asset($o->image_path ?: 'images/foto-bersama.jpg') }}" alt=""
-                         class="absolute inset-0 h-full w-full object-cover opacity-50 transition-opacity duration-500 group-hover:opacity-70">
+                         class="zoom-img absolute inset-0 h-full w-full object-cover opacity-60">
                     <div class="absolute inset-0 bg-black/45"></div>
                     <div class="relative flex h-full flex-col justify-between p-5">
                         <x-division-icon :name="$o->icon" class="h-7 w-7 text-white/90" />

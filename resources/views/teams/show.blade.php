@@ -134,10 +134,10 @@
                 {{-- Anggota: grid rata, foto di atas & keterangan rapi di bawahnya --}}
                 <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 {{ $members->count() >= 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4' }}">
                     @foreach ($members as $person)
-                        <article class="reveal reveal-up d-{{ min($loop->iteration, 6) }}">
+                        <article class="reveal reveal-up d-{{ min($loop->iteration, 6) }} group">
                             <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#1a0306] ring-1 ring-black/5">
                                 <img src="{{ asset($person['photo']) }}" alt="{{ $person['name'] }}" loading="lazy" decoding="async" width="600" height="750"
-                                     class="absolute inset-0 h-full w-full object-cover object-top">
+                                     class="zoom-img absolute inset-0 h-full w-full object-cover object-top">
                                 <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 to-transparent"></div>
                                 <span class="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[.12em] text-primary">{{ $person['division'] }}</span>
                             </div>
