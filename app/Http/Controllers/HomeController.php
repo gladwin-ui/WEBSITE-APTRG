@@ -20,13 +20,6 @@ class HomeController extends Controller
             ->take(3)
             ->get();
 
-        $stats = [
-            'divisions_count' => Division::count(),
-            'teams_count' => CompetitionTeam::count(),
-            'achievements_count' => Achievement::count(),
-            'established_year' => $profile?->founded_year ?? 2013,
-        ];
-
-        return view('home', compact('profile', 'divisions', 'teams', 'latestAchievements', 'stats'));
+        return view('home', compact('profile', 'divisions', 'teams', 'latestAchievements'));
     }
 }

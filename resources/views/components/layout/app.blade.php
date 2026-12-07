@@ -33,9 +33,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
-    {{-- Halaman tujuan dirender lebih dulu saat tautan di-hover → pindah halaman terasa instan (Chrome/Edge) --}}
+    {{-- Halaman tujuan diunduh lebih dulu saat tautan di-hover → pindah halaman terasa cepat (Chrome/Edge) --}}
     <script type="speculationrules">
-    {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sitemap.xml"}}]},"eagerness":"moderate"}]}
+    {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sitemap.xml"}}]},"eagerness":"moderate"}]}
     </script>
     @stack('head')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -44,7 +44,6 @@
     </style>
 </head>
 <body class="{{ $isFullpage ? 'bg-canvas text-ink font-sans antialiased overflow-x-hidden' : 'min-h-screen flex flex-col bg-canvas text-ink font-sans antialiased' }}">
-    <div class="scroll-progress" aria-hidden="true"></div>
     <x-layout.navbar />
 
     @if ($isFullpage)

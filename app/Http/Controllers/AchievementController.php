@@ -16,13 +16,6 @@ class AchievementController extends Controller
         $byYear = $achievements->groupBy('year');
         $competitions = $achievements->pluck('competition')->unique()->sort()->values();
 
-        $stats = [
-            ['value' => $achievements->count(), 'label' => 'Total Prestasi'],
-            ['value' => $achievements->where('rank', 'Juara 1')->count(), 'label' => 'Juara 1'],
-            ['value' => $competitions->count(), 'label' => 'Ajang Kompetisi'],
-            ['value' => $byYear->count(), 'label' => 'Tahun Berprestasi'],
-        ];
-
-        return view('achievements.index', compact('byYear', 'competitions', 'stats'));
+        return view('achievements.index', compact('byYear', 'competitions'));
     }
 }

@@ -31,7 +31,7 @@
             <div class="flex flex-wrap items-center gap-2">
                 <span class="rounded-full bg-primary px-3 py-1 text-[11px] font-bold uppercase tracking-wider">{{ $team->krti_division }}</span>
                 @if ($team->krti_code)
-                    <span class="rounded-full border border-white/30 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider backdrop-blur">{{ $team->krti_code }}</span>
+                    <span class="rounded-full border border-white/30 bg-black/30 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider">{{ $team->krti_code }}</span>
                 @endif
             </div>
             <h3 class="mt-3 md:mt-4 font-display text-3xl md:text-5xl font-bold leading-none">{{ $team->team_name }}</h3>
@@ -43,7 +43,7 @@
             @if ($top)
                 <dl class="mt-5 md:mt-6 grid grid-cols-1 sm:grid-cols-3 gap-2 max-w-2xl">
                     @foreach ($top as $key => $value)
-                        <div class="rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 md:py-3 backdrop-blur-md">
+                        <div class="rounded-xl border border-white/15 bg-black/40 px-4 py-2.5 md:py-3">
                             <dt class="text-[10px] font-semibold uppercase tracking-wider text-white/60">{{ $key }}</dt>
                             <dd class="mt-0.5 text-sm font-semibold">{{ $value }}</dd>
                         </div>
@@ -52,9 +52,9 @@
             @endif
 
             <a href="{{ route('teams.show', $team->slug) }}"
-               class="group/cta mt-7 inline-flex items-center gap-3 rounded-full bg-primary pl-6 pr-2 py-2 text-sm font-semibold text-white shadow-lg shadow-primary/40 transition-colors hover:bg-primary-dark">
+               class="nudge-link mt-7 inline-flex items-center gap-3 rounded-full bg-primary pl-6 pr-2 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-dark">
                 Lihat Detail Tim
-                <span class="grid h-8 w-8 place-items-center rounded-full bg-white text-primary transition-transform duration-300 group-hover/cta:-rotate-45">&rarr;</span>
+                <span class="grid h-8 w-8 place-items-center rounded-full bg-white text-primary"><span class="nudge">&rarr;</span></span>
             </a>
         </div>
     </div>

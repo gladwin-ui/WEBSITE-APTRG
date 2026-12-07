@@ -42,7 +42,6 @@ class DivisionController extends Controller
                 'title2'      => $title2,
                 'description' => $d->short_description,
                 'image'       => asset($image),
-                'video'       => null,
                 'href'        => route('divisions.show', $d->slug),
             ];
         })->values();
@@ -85,6 +84,6 @@ class DivisionController extends Controller
         $next = $all[($pos + 1) % $all->count()];
         $others = $all->reject(fn (Division $d) => $d->id === $division->id)->values();
 
-        return view('divisions.show', compact('division', 'coordinator', 'members', 'responsibilities', 'next', 'others', 'personnel', 'coordinatorPhoto'));
+        return view('divisions.show', compact('division', 'coordinator', 'responsibilities', 'next', 'others', 'personnel', 'coordinatorPhoto'));
     }
 }

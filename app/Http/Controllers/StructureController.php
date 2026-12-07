@@ -38,12 +38,6 @@ class StructureController extends Controller
             }
         }
 
-        $stats = [
-            ['value' => $members->count(), 'label' => 'Pengurus Inti'],
-            ['value' => $tiers->count() + ($leader ? 1 : 0), 'label' => 'Tingkat Struktur'],
-            ['value' => $members->whereNotNull('division_id')->count(), 'label' => 'Koordinator Divisi'],
-        ];
-
-        return view('structure.index', compact('leader', 'tiers', 'stats'));
+        return view('structure.index', compact('leader', 'tiers'));
     }
 }

@@ -5,7 +5,6 @@
     <img decoding="async" src="{{ asset($image) }}" alt="" aria-hidden="true"
          data-hero-zoom class="absolute inset-0 h-full w-full object-cover opacity-40">
     <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black"></div>
-    <div class="absolute -bottom-36 -right-36 h-96 w-96 glow text-primary/40"></div>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
         <h1 data-split="0.1" class="text-4xl sm:text-5xl lg:text-7xl font-bold leading-[1.02]">{{ $title }}</h1>

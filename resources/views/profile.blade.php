@@ -7,8 +7,6 @@
         'M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 0 0 2.25-2.25V6.75a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25Zm.75-12h9v9h-9v-9Z',
     ];
     $instagramUrl = 'https://instagram.com/' . ltrim($profile->instagram, '@');
-    // Posisi label yang melayang di sekitar logo hero
-    $chipPos = ['top-6 -left-4', 'top-1/3 -right-8', 'bottom-16 -left-10', 'bottom-2 right-4'];
     $contacts = [
         ['label' => 'Alamat Laboratorium', 'value' => $profile->address, 'href' => 'https://maps.google.com/?q=' . urlencode($profile->address),
          'icon' => 'M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z'],
@@ -21,18 +19,16 @@
 
 <x-layout.app title="Profil & Visi Misi" description="Profil, sejarah, visi, dan misi Aeromodelling & Payload Telemetry Research Group (APTRG) Telkom University.">
 
-    {{-- ===== HERO: judul besar + logo berorbit ===== --}}
-    <section class="relative -mt-20 pt-20 min-h-[92vh] flex items-center overflow-hidden bg-[#0a0a0a] text-white">
+    {{-- ===== HERO ===== --}}
+    <section class="relative -mt-20 pt-20 min-h-[85svh] flex items-center overflow-hidden bg-[#0a0a0a] text-white">
         <img decoding="async" data-hero-zoom src="{{ asset('images/foto-bersama.jpg') }}" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover object-top opacity-25">
         <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/85 to-[#0a0a0a]/40"></div>
-        <div class="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"></div>
-        <div class="absolute hidden md:block -top-64 -right-32 h-[47rem] w-[47rem] glow text-primary/30"></div>
 
         <div data-hero-fade class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
             <div class="lg:col-span-7">
                 <h1 class="font-bold leading-[0.9]">
                     <span data-split="0.1" class="block text-7xl sm:text-8xl lg:text-[9.5rem] tracking-tighter">{{ $profile->abbreviation }}</span>
-                    <span data-split="0.3" class="block mt-2 text-4xl sm:text-5xl lg:text-6xl text-outline text-white">Laboratory</span>
+                    <span data-split="0.3" class="block mt-2 text-4xl sm:text-5xl lg:text-6xl text-white/60">Laboratory</span>
                 </h1>
                 <p class="reveal reveal-up d-4 mt-8 flex flex-wrap gap-x-3 gap-y-1 font-display text-xl sm:text-2xl font-semibold">
                     @foreach (preg_split('/,\s*/', $profile->tagline) as $part)
@@ -40,34 +36,12 @@
                     @endforeach
                 </p>
 
-                <div class="reveal reveal-up d-5 mt-10 grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10">
-                    @foreach ($stats as $s)
-                        <div class="bg-[#0a0a0a]/80 backdrop-blur px-5 py-5">
-                            <div class="font-display text-3xl sm:text-4xl font-bold">
-                                <span data-count="{{ $s['value'] }}">{{ $s['value'] }}</span><span class="text-primary">{{ $s['suffix'] }}</span>
-                            </div>
-                            <div class="mt-1 text-[11px] font-semibold uppercase tracking-wider text-white/55">{{ $s['label'] }}</div>
-                        </div>
-                    @endforeach
-                </div>
             </div>
 
-            {{-- Logo dengan cincin orbit --}}
+            {{-- Logo --}}
             <div class="lg:col-span-5 reveal reveal-zoom d-2 hidden sm:block">
-                <div class="relative mx-auto aspect-square w-full max-w-md">
-                    <div class="orbit absolute inset-0 rounded-full border border-dashed border-white/20">
-                        <span class="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-primary shadow-[0_0_20px_4px_rgba(193,18,31,.7)]"></span>
-                    </div>
-                    <div class="orbit-rev absolute inset-10 rounded-full border border-white/10">
-                        <span class="absolute top-1/2 -right-1 h-2 w-2 -translate-y-1/2 rounded-full bg-white"></span>
-                    </div>
-                    <div class="absolute inset-20 rounded-full bg-white shadow-[0_0_80px_rgba(193,18,31,.45)] grid place-items-center float-y">
-                        <img loading="lazy" decoding="async" src="{{ asset($profile->logo_path) }}" alt="Logo {{ $profile->abbreviation }}" class="w-4/5 h-4/5 object-contain">
-                    </div>
-                    @foreach ($profile->research_focus as $f)
-                        <span class="float-y absolute {{ $chipPos[$loop->index % 4] }} rounded-full border border-white/15 bg-white/15 px-3.5 py-1.5 text-xs font-semibold"
-                              style="animation-delay: -{{ $loop->index * 1.5 }}s">{{ $f }}</span>
-                    @endforeach
+                <div class="mx-auto grid aspect-square w-full max-w-sm place-items-center rounded-full bg-white shadow-2xl shadow-black/40">
+                    <img decoding="async" src="{{ asset($profile->logo_path) }}" alt="Logo {{ $profile->abbreviation }}" class="w-3/4 h-3/4 object-contain">
                 </div>
             </div>
         </div>
@@ -77,11 +51,11 @@
     <section id="sejarah" class="relative py-24 sm:py-32 bg-surface overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-                <span class="reveal reveal-up text-xs font-semibold tracking-[0.25em] text-primary uppercase">Sejak {{ $profile->founded_year }}</span>
-                <h2 data-split class="mt-3 text-4xl sm:text-5xl font-bold text-ink leading-[1.05]">Sejarah &amp; Dedikasi APTRG</h2>
+                <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase"><span class="h-px w-8 bg-primary"></span>Sejarah</span>
+                <h2 class="reveal reveal-up d-1 mt-3 text-4xl sm:text-5xl font-bold text-ink leading-[1.05]">Sejarah &amp; Dedikasi APTRG</h2>
                 <div class="mt-8 space-y-5">
                     @foreach (explode("\n\n", $profile->about) as $p)
-                        <p class="reveal reveal-up d-{{ $loop->iteration }} text-body leading-relaxed sm:text-[1.05rem]">{{ $p }}</p>
+                        <p class="reveal reveal-up d-{{ min($loop->iteration + 1, 6) }} text-body leading-relaxed sm:text-[1.05rem]">{{ $p }}</p>
                     @endforeach
                 </div>
                 <dl class="reveal reveal-up d-3 mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-line pt-8">
@@ -101,20 +75,15 @@
                 <div class="reveal reveal-up d-3 absolute left-[22%] bottom-0 w-[50%] h-[38%] overflow-hidden rounded-3xl shadow-2xl ring-8 ring-surface">
                     <img data-parallax="10" src="{{ asset('images/foto-gcs.webp') }}" alt="Kegiatan divisi ground control station" loading="lazy" class="h-[125%] -mt-[12%] w-full object-cover">
                 </div>
-                <div class="reveal reveal-zoom d-4 absolute right-4 bottom-10 rounded-2xl bg-primary text-white px-5 py-4 shadow-xl float-y">
-                    <div class="font-display text-3xl font-bold">{{ now()->year - $profile->founded_year }}+</div>
-                    <div class="text-[11px] font-semibold uppercase tracking-wider text-white/80">Tahun terbang</div>
-                </div>
             </div>
         </div>
     </section>
 
-    {{-- ===== VISI: pernyataan besar yang menyala per kata ===== --}}
+    {{-- ===== VISI ===== --}}
     <section id="visi" class="relative py-28 sm:py-40 bg-canvas overflow-hidden">
-        <span class="pointer-events-none absolute -top-10 left-4 sm:left-16 font-display text-[16rem] leading-none text-primary/10 select-none" aria-hidden="true">&ldquo;</span>
         <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span class="reveal reveal-up text-xs font-semibold tracking-[0.25em] text-primary uppercase">Visi Kami</span>
-            <p data-highlight class="mt-6 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.2] text-ink tracking-tight">
+            <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase"><span class="h-px w-8 bg-primary"></span>Visi Kami</span>
+            <p class="reveal reveal-up d-1 mt-6 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.2] text-ink tracking-tight">
                 {{ $profile->vision }}
             </p>
         </div>
@@ -125,17 +94,15 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div class="lg:col-span-4">
                 <div class="lg:sticky lg:top-32">
-                    <span class="reveal reveal-up text-xs font-semibold tracking-[0.25em] text-primary uppercase">Misi Kami</span>
-                    <h2 data-split class="mt-3 text-4xl sm:text-5xl font-bold text-ink leading-[1.05]">Empat langkah menuju langit.</h2>
-                    <p class="reveal reveal-up d-2 mt-5 text-body leading-relaxed">Komitmen yang menjadi pegangan setiap anggota APTRG dalam riset, kompetisi, dan pengabdian.</p>
+                    <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase"><span class="h-px w-8 bg-primary"></span>Misi Kami</span>
+                    <h2 class="reveal reveal-up d-1 mt-3 text-4xl sm:text-5xl font-bold text-ink leading-[1.05]">Misi APTRG</h2>
                 </div>
             </div>
             <ol class="lg:col-span-8 space-y-5">
                 @foreach ($profile->mission as $misi)
-                    <li class="reveal reveal-up group lift relative flex items-start gap-6 overflow-hidden rounded-3xl border border-line bg-canvas p-7 sm:p-8 hover:border-primary hover:bg-surface">
-                        <span class="mt-2.5 h-3 w-3 flex-shrink-0 rounded-full bg-primary/30 transition-colors duration-500 group-hover:bg-primary" aria-hidden="true"></span>
+                    <li class="reveal reveal-up flex items-start gap-6 rounded-3xl border border-line bg-canvas p-7 sm:p-8">
+                        <span class="mt-3 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
                         <span class="text-ink/80 text-base sm:text-lg leading-relaxed pt-1">{{ $misi }}</span>
-                        <span class="absolute bottom-0 left-0 h-1 w-0 bg-primary transition-all duration-700 group-hover:w-full"></span>
                     </li>
                 @endforeach
             </ol>
@@ -144,36 +111,23 @@
 
     {{-- ===== FOKUS RISET ===== --}}
     <section id="riset" class="relative py-24 bg-canvas text-ink overflow-hidden">
-        <x-light-decor glow="left" />
-
-        {{-- Pita fokus riset berjalan --}}
-        <div class="relative overflow-hidden border-y border-line bg-surface py-5 mb-20" aria-hidden="true">
-            <div class="marquee font-display text-4xl sm:text-6xl font-bold whitespace-nowrap">
-                @for ($i = 0; $i < 4; $i++)
-                    @foreach ($profile->research_focus as $f)
-                        <span class="mx-8 {{ $loop->odd ? 'text-ink' : 'text-outline text-primary' }}">{{ $f }}</span><span class="text-primary">&#10022;</span>
-                    @endforeach
-                @endfor
-            </div>
-        </div>
-
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-                <h2 data-split class="text-4xl sm:text-5xl font-bold leading-[1.05]">Fokus Riset Utama</h2>
-                <p class="reveal reveal-up max-w-md text-body">Bidang spesialisasi riset multidisiplin yang dikembangkan di Laboratorium APTRG.</p>
+                <div>
+                    <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase"><span class="h-px w-8 bg-primary"></span>Riset</span>
+                    <h2 class="reveal reveal-up d-1 mt-3 text-4xl sm:text-5xl font-bold leading-[1.05]">Fokus Riset Utama</h2>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 @foreach ($profile->research_focus as $focus)
-                    <div class="reveal reveal-up d-{{ $loop->iteration }} group lift relative overflow-hidden rounded-3xl border border-line bg-surface p-7 shadow-sm hover:border-primary">
-                        <div class="absolute -right-16 -top-16 h-48 w-48 glow text-primary/15 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
-                        <div class="relative grid place-items-center w-14 h-14 rounded-2xl bg-primary text-white transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
+                    <div class="reveal reveal-up d-{{ min($loop->iteration, 6) }} rounded-3xl border border-line bg-surface p-7">
+                        <div class="grid place-items-center w-14 h-14 rounded-2xl bg-primary text-white">
                             <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="{{ $focusIcons[$loop->index] ?? $focusIcons[0] }}" />
                             </svg>
                         </div>
                         <h3 class="mt-6 text-xl font-semibold">{{ $focus }}</h3>
-                        <div class="mt-4 h-0.5 w-8 bg-primary transition-all duration-500 group-hover:w-full"></div>
                     </div>
                 @endforeach
             </div>
@@ -181,14 +135,14 @@
     </section>
 
     {{-- ===== LOKASI & KONTAK ===== --}}
-    <section id="kontak" class="py-24 bg-surface">
+    <section id="lokasi" class="py-24 bg-surface">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <span class="reveal reveal-up text-xs font-semibold tracking-[0.25em] text-primary uppercase">Hubungi Kami</span>
-            <h2 data-split class="mt-3 text-4xl sm:text-5xl font-bold text-ink leading-[1.05]">Mari berkolaborasi.</h2>
+            <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase"><span class="h-px w-8 bg-primary"></span>Hubungi Kami</span>
+            <h2 class="reveal reveal-up d-1 mt-3 text-4xl sm:text-5xl font-bold text-ink leading-[1.05]">Mari berkolaborasi.</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
                 @foreach ($contacts as $c)
-                    <a href="{{ $c['href'] }}" target="_blank" rel="noopener"
-                       class="reveal reveal-up d-{{ $loop->iteration }} group lift flex flex-col rounded-3xl border border-line bg-canvas p-7 hover:border-primary hover:bg-surface">
+                    <a href="{{ $c['href'] }}" @unless (str_starts_with($c['href'], 'mailto:')) target="_blank" rel="noopener noreferrer" @endunless
+                       class="reveal reveal-up d-{{ $loop->iteration }} group lift flex flex-col rounded-3xl border border-line bg-canvas p-7 hover:border-primary">
                         <span class="grid place-items-center w-12 h-12 rounded-2xl bg-primary-light text-primary transition-colors group-hover:bg-primary group-hover:text-white">
                             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="{{ $c['icon'] }}" />

@@ -4,9 +4,7 @@
              subtitle="Wahana terbang otonom yang mewakili Telkom University. Arahkan atau klik untuk menjelajahi tiap tim."
              image="images/bg-tim-lomba.webp" />
 
-<section class="relative overflow-hidden bg-canvas text-white">
-    <x-light-decor />
-
+<section class="relative bg-canvas text-white">
     <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
 
         {{-- ============ DESKTOP: AKORDION HORIZONTAL (md ke atas) ============ --}}
@@ -34,11 +32,12 @@
                              class="absolute inset-0 h-full w-full object-cover grayscale opacity-40 transition-[filter,opacity] duration-500 group-hover:grayscale-0 group-hover:opacity-60">
                         <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/90"></div>
                         <div class="relative flex h-full flex-col items-center justify-between py-6">
-                            <span class="grid h-14 w-14 place-items-center rounded-full bg-white shadow-lg transition-transform duration-500 group-hover:scale-110">
+                            <span class="grid h-14 w-14 place-items-center rounded-full bg-white shadow-lg">
                                 <img loading="lazy" decoding="async" src="{{ asset($team->logo_path) }}" alt="Logo {{ $team->team_name }}" class="h-10 w-10 object-contain">
                             </span>
                             <span class="whitespace-nowrap font-display text-2xl font-bold tracking-wide text-white"
-                                  style="writing-mode: vertical-rl; transform: rotate(180deg);">{{ $team->team_name }}</span>                        </div>
+                                  style="writing-mode: vertical-rl; transform: rotate(180deg);">{{ $team->team_name }}</span>
+                        </div>
                     </div>
                 </div>
             @endforeach
