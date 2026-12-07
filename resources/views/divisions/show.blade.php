@@ -48,31 +48,45 @@
     </div>
 </section>
 
-{{-- ============ 2. SPOTLIGHT KOORDINATOR (menimpa hero) ============ --}}
+{{-- ============ 2. KOORDINATOR: kartu sorotan besar (menimpa hero) ============ --}}
 @if ($coordinator)
 <section class="relative z-10 mx-auto max-w-6xl px-6">
-    <div class="reveal reveal-up lift relative -mt-24 overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-xl shadow-black/5 md:p-8">
-        <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 glow text-primary/15" aria-hidden="true"></div>
-        <div class="relative flex flex-col items-center gap-6 text-center md:flex-row md:text-left">
-            {{-- Foto dengan cincin gradien berputar --}}
-            <div class="relative shrink-0">
-                <div class="ring-spin absolute -inset-1.5 rounded-full" aria-hidden="true"></div>
-                <img loading="lazy" decoding="async"
-                     src="{{ $coordinator->photo_path ? asset($coordinator->photo_path) : asset('images/avatar-placeholder.svg') }}"
-                     alt="{{ $coordinator->name }}"
-                     class="relative h-32 w-32 rounded-full border-4 border-surface object-cover object-center md:h-40 md:w-40">
-                <span class="absolute bottom-1 right-1 grid h-10 w-10 place-items-center rounded-full border-4 border-surface bg-primary text-white shadow-lg">
-                    <x-division-icon :name="$division->icon" class="h-4 w-4" />
-                </span>
-            </div>
-            <div class="min-w-0 flex-1">
-                <span class="text-xs font-bold uppercase tracking-[0.25em] text-primary">Koordinator Divisi</span>
-                <h2 class="mt-2 text-2xl font-bold text-ink md:text-4xl">{{ $coordinator->name }}</h2>
-                <p class="mt-1 font-semibold text-primary">{{ $coordinator->position }}</p>
-                <p class="mt-1 text-sm text-body">{{ $coordinator->study_program }} · Angkatan {{ $coordinator->batch }}</p>
-            </div>
+    <article class="reveal reveal-up group relative -mt-20 grid overflow-hidden rounded-[2rem] bg-[#140304] text-white shadow-2xl shadow-black/30 ring-1 ring-white/10 md:grid-cols-12">
+        {{-- Foto potret besar --}}
+        <div class="relative aspect-[4/5] overflow-hidden md:col-span-5 md:aspect-auto md:min-h-[32rem]">
+            <img loading="lazy" decoding="async" src="{{ $coordinatorPhoto ? asset($coordinatorPhoto) : asset('images/avatar-placeholder.svg') }}" alt="{{ $coordinator->name }}"
+                 class="absolute inset-0 h-full w-full object-cover object-top transition duration-[1.4s] group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#140304] via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-[#140304]"></div>
+            <span class="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[.18em] shadow-lg shadow-primary/50">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+                Koordinator
+            </span>
         </div>
-    </div>
+
+        {{-- Panel identitas --}}
+        <div class="relative flex flex-col justify-center overflow-hidden p-8 sm:p-12 md:col-span-7 lg:px-16">
+            <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 glow text-primary/40" aria-hidden="true"></div>
+            <x-division-icon :name="$division->icon" class="pointer-events-none absolute -bottom-10 -right-10 h-64 w-64 text-white/[0.04] transition-transform duration-[1.4s] group-hover:-rotate-12" />
+            <span class="pointer-events-none absolute -left-2 bottom-2 select-none whitespace-nowrap font-display text-7xl font-bold uppercase leading-none text-outline text-white/[0.07] lg:text-8xl" aria-hidden="true">Koordinator</span>
+
+            <span class="relative inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.25em] text-primary-light/80">
+                <span class="h-px w-8 bg-primary"></span> Koordinator {{ $shortName }}
+            </span>
+            <h2 data-split="0.1" class="relative mt-5 font-display text-4xl font-bold leading-[1.02] sm:text-5xl lg:text-6xl">{{ $coordinator->name }}</h2>
+            <p class="relative mt-4 max-w-md text-white/70">Memimpin dan mengarahkan seluruh anggota {{ $division->name }}.</p>
+
+            <dl class="relative mt-10 grid grid-cols-2 divide-x divide-white/10 border-t border-white/10 pt-6">
+                <div class="pr-4">
+                    <dt class="text-[10px] font-semibold uppercase tracking-[.2em] text-white/45">Program Studi</dt>
+                    <dd class="mt-1.5 text-sm font-semibold sm:text-base">{{ \Illuminate\Support\Str::after($coordinator->study_program, 'S1 ') }}</dd>
+                </div>
+                <div class="pl-4">
+                    <dt class="text-[10px] font-semibold uppercase tracking-[.2em] text-white/45">Angkatan</dt>
+                    <dd class="mt-1.5 text-sm font-semibold sm:text-base">{{ $coordinator->batch }}</dd>
+                </div>
+            </dl>
+        </div>
+    </article>
 </section>
 @endif
 
@@ -87,7 +101,7 @@
     </div>
 </section>
 
-{{-- ============ 4. TANGGUNG JAWAB: kartu bernomor ============ --}}
+{{-- ============ 4. TANGGUNG JAWAB ============ --}}
 <section class="relative mx-auto max-w-6xl px-6 pt-20">
     <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.25em] text-primary"><span class="h-px w-8 bg-primary"></span>Tanggung Jawab</span>
     <h2 data-split class="mt-3 text-3xl font-bold text-ink sm:text-4xl">Fokus kerja divisi</h2>
@@ -105,11 +119,11 @@
     </div>
 </section>
 
-{{-- ============ 5. ANGGOTA (diambil dari roster tim lomba) ============ --}}
+{{-- ============ 5. ANGGOTA DIVISI (dari roster tim lomba, tanpa info tim) ============ --}}
 @if ($personnel->isNotEmpty())
 <section class="relative mx-auto max-w-6xl px-6 pt-20">
     <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.25em] text-primary"><span class="h-px w-8 bg-primary"></span>Anggota</span>
-    <h2 data-split class="mt-3 text-3xl font-bold text-ink sm:text-4xl">Personel divisi</h2>
+    <h2 data-split class="mt-3 text-3xl font-bold text-ink sm:text-4xl">Anggota divisi</h2>
 
     <div class="mt-10 flex flex-wrap justify-center gap-x-4 gap-y-10 sm:gap-x-6">
         @foreach ($personnel as $person)
@@ -117,17 +131,9 @@
                 <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#1a0306] shadow-lg shadow-black/5 ring-1 ring-black/5 transition-shadow duration-500 group-hover:shadow-[0_24px_50px_-20px_rgba(193,18,31,.55)]">
                     <img src="{{ asset($person['photo']) }}" alt="{{ $person['name'] }}" loading="lazy" decoding="async" width="600" height="750"
                          class="absolute inset-0 h-full w-full object-cover object-top saturate-[.85] transition duration-700 group-hover:scale-105 group-hover:saturate-100">
-                    <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent"></div>
                     <div class="absolute inset-0 bg-gradient-to-t from-primary/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
-                    <div class="absolute bottom-3 left-3 right-3 flex flex-wrap gap-1.5">
-                        @foreach ($person['teams'] as $t)
-                            <a href="{{ route('teams.show', $t['slug']) }}"
-                               class="rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[.12em] text-primary backdrop-blur transition hover:bg-primary hover:text-white">{{ $t['name'] }}</a>
-                        @endforeach
-                    </div>
                 </div>
-                <p class="mt-4 text-[11px] font-bold uppercase tracking-[.15em] text-primary">{{ $person['is_coordinator'] ? 'Koordinator Divisi' : ($person['role'] ?? 'Anggota Tim') }}</p>
-                <h3 class="mt-1 font-display text-base font-bold leading-snug text-ink sm:text-lg">{{ $person['name'] }}</h3>
+                <h3 class="mt-4 font-display text-base font-bold leading-snug text-ink sm:text-lg">{{ $person['name'] }}</h3>
                 <p class="mt-1 text-xs text-body sm:text-sm">{{ $person['study_program'] }} &middot; {{ $person['batch'] }}</p>
                 <span class="mt-3 block h-0.5 w-6 rounded-full bg-primary transition-[width] duration-500 ease-out group-hover:w-14" aria-hidden="true"></span>
             </article>

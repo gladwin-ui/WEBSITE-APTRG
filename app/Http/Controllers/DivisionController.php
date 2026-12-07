@@ -65,23 +65,19 @@ class DivisionController extends Controller
             : (json_decode($division->responsibilities, true) ?? []);
 
         // Anggota divisi diambil dari roster tim lomba (kolom 'division' roster = nama pendek divisi).
-        // Satu orang bisa ada di beberapa tim: digabung per nama, timnya dikumpulkan.
-        $koorName = $coordinator ? Str::lower($coordinator->name) : null;
-        $personnel = CompetitionTeam::orderBy('order')->get()
-            ->flatMap(fn (CompetitionTeam $t) => collect($t->roster ?? [])
-                ->filter(fn ($p) => Str::slug($p['division'] ?? '') === $division->slug)
-                ->map(fn ($p) => $p + ['team' => $t->team_name, 'team_slug' => $t->slug]))
-            ->groupBy('name')
-            ->map(function ($rows) use ($koorName) {
-                $p = $rows->first();
-                $p['teams'] = $rows->map(fn ($r) => ['name' => $r['team'], 'slug' => $r['team_slug']])->values();
-                // Nama koordinator di tabel pengurus kadang versi pendek ("Khulafa Arrasyid")
-                $p['is_coordinator'] = $koorName && str_contains(Str::lower($p['name']), $koorName);
+        // Halaman divisi hanya fokus ke divisi: info tim (nama tim, ketua tim) tidak dibawa.
+        // Satu orang bisa ada di beberapa tim → unik per nama.
+        $roster = CompetitionTeam::orderBy('order')->get()
+            ->flatMap(fn (CompetitionTeam $t) => $t->roster ?? [])
+            ->filter(fn ($p) => Str::slug($p['division'] ?? '') === $division->slug)
+            ->unique('name');
 
-                return $p;
-            })
-            ->sortBy(fn ($p) => [$p['is_coordinator'] ? 0 : 1, empty($p['role']) ? 1 : 0])
-            ->values();
+        // Nama koordinator di tabel pengurus kadang versi pendek ("Khulafa Arrasyid"), jadi dicocokkan dengan "mengandung"
+        $koorName = $coordinator ? Str::lower($coordinator->name) : null;
+        [$koorRows, $personnel] = $roster->partition(fn ($p) => $koorName && str_contains(Str::lower($p['name']), $koorName));
+        $personnel = $personnel->values();
+        // Foto potret roster (4:5) lebih cocok untuk kartu besar; jatuh ke foto pengurus bila koordinator tak ada di roster
+        $coordinatorPhoto = $koorRows->first()['photo'] ?? $coordinator?->photo_path;
 
         // Divisi lain untuk navigasi di akhir halaman; divisi berikutnya (berputar) jadi tautan utama
         $all = Division::orderBy('order')->get();
@@ -89,6 +85,6 @@ class DivisionController extends Controller
         $next = $all[($pos + 1) % $all->count()];
         $others = $all->reject(fn (Division $d) => $d->id === $division->id)->values();
 
-        return view('divisions.show', compact('division', 'coordinator', 'members', 'responsibilities', 'next', 'others', 'personnel'));
+        return view('divisions.show', compact('division', 'coordinator', 'members', 'responsibilities', 'next', 'others', 'personnel', 'coordinatorPhoto'));
     }
 }
