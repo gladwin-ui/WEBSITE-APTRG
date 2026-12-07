@@ -27,7 +27,7 @@
                     Pusat inovasi dan pengembangan teknologi pesawat tanpa awak (UAV), aeromodelling, sistem telemetri muatan, aerial robotics, dan sistem kendali otonom di bawah naungan Fakultas Teknik Elektro, Telkom University.
                 </p>
                 <div class="reveal reveal-up d-5 mt-9 flex flex-wrap items-center gap-4">
-                    <a href="{{ route('profile') }}" class="group inline-flex items-center gap-2 px-7 py-3.5 bg-primary text-white font-semibold rounded-full hover:bg-primary-dark transition-all duration-300 shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:gap-3">
+                    <a data-magnetic="0.25" href="{{ route('profile') }}" class="shine group inline-flex items-center gap-2 px-7 py-3.5 bg-primary text-white font-semibold rounded-full hover:bg-primary-dark transition-all duration-300 shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:gap-3">
                         Profil Lab <span class="nudge">&rarr;</span>
                     </a>
                     <a href="#about" class="inline-flex items-center px-7 py-3.5 bg-white/15 hover:bg-white hover:text-ink border border-white/25 text-white font-semibold rounded-full transition-all duration-300">
@@ -218,7 +218,7 @@
             <p class="reveal reveal-up d-1 mx-auto mt-6 max-w-2xl text-white/90 text-sm sm:text-base leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
                 Dari riset di laboratorium hingga arena Kontes Robot Terbang Indonesia.
             </p>
-            <a href="{{ route('achievements.index') }}" class="reveal reveal-up d-2 nudge-link mt-9 inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-dark transition-all duration-300 px-8 py-4 text-base font-semibold text-white shadow-xl shadow-primary/40 hover:scale-105">
+            <a data-magnetic="0.25" href="{{ route('achievements.index') }}" class="shine reveal reveal-up d-2 nudge-link mt-9 inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-dark transition-all duration-300 px-8 py-4 text-base font-semibold text-white shadow-xl shadow-primary/40 hover:scale-105">
                 Lihat Prestasi Kami <span class="nudge">&rarr;</span>
             </a>
         </div>

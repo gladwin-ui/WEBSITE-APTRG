@@ -24,7 +24,7 @@
         <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
             {{-- FILTER CHIPS --}}
-            <div class="reveal reveal-up md:sticky md:top-24 z-20 mb-10 sm:mb-14 rounded-2xl border border-line bg-surface p-3 sm:p-5 shadow-sm space-y-2 sm:space-y-3">
+            <div class="reveal reveal-up relative z-20 mb-10 sm:mb-14 rounded-2xl border border-line bg-surface p-3 sm:p-5 shadow-sm space-y-2 sm:space-y-3">
                 <div class="snap-row no-scrollbar flex items-center gap-2 overflow-x-auto sm:flex-wrap sm:overflow-visible" role="group" aria-label="Filter tahun">
                     <span class="min-w-[4.5rem] flex-shrink-0 pr-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-body sm:w-24">Tahun</span>
                     <button type="button" @click="year = 'all'" :aria-pressed="year === 'all'"

@@ -25,7 +25,7 @@ async function initSmoothScroll() {
     if (reduceMotion || !isDesktop || document.querySelector('.tc-scene')) return;
 
     const { default: Lenis } = await import('lenis');
-    const lenis = new Lenis({ lerp: 0.12, anchors: { offset: -80 } });
+    const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95, anchors: { offset: -80 } });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     window.lenis = lenis;
@@ -56,7 +56,7 @@ function initMotion() {
         el.innerHTML = words.map((w) => `<span class="hl-word">${esc(w)}</span>`).join(' ');
         gsap.fromTo(el.querySelectorAll('.hl-word'), { opacity: 0.18 }, {
             opacity: 1, stagger: 0.05, ease: 'none',
-            scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true },
+            scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: 0.6 },
         });
     });
 
@@ -65,7 +65,7 @@ function initMotion() {
         const amount = Number(el.dataset.parallax) || 12;
         gsap.fromTo(el, { yPercent: -amount }, {
             yPercent: amount, ease: 'none',
-            scrollTrigger: { trigger: el.closest('section') || el, start: 'top bottom', end: 'bottom top', scrub: true },
+            scrollTrigger: { trigger: el.closest('section') || el, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
         });
     });
 
@@ -73,7 +73,7 @@ function initMotion() {
     document.querySelectorAll('[data-hero-fade]').forEach((el) => {
         gsap.to(el, {
             yPercent: -25, opacity: 0, ease: 'none',
-            scrollTrigger: { trigger: el.closest('section'), start: 'top top', end: 'bottom top', scrub: true },
+            scrollTrigger: { trigger: el.closest('section'), start: 'top top', end: 'bottom top', scrub: 0.6 },
         });
     });
 
@@ -81,7 +81,7 @@ function initMotion() {
     document.querySelectorAll('[data-hero-zoom]').forEach((el) => {
         gsap.to(el, {
             scale: 1.15, ease: 'none',
-            scrollTrigger: { trigger: el.closest('section'), start: 'top top', end: 'bottom top', scrub: true },
+            scrollTrigger: { trigger: el.closest('section'), start: 'top top', end: 'bottom top', scrub: 0.6 },
         });
     });
 
@@ -89,7 +89,7 @@ function initMotion() {
     document.querySelectorAll('[data-scroll-x]').forEach((el) => {
         gsap.fromTo(el, { xPercent: 0 }, {
             xPercent: Number(el.dataset.scrollX) || -20, ease: 'none',
-            scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true },
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
         });
     });
 }
@@ -109,8 +109,9 @@ function initScrollReveal() {
                 }
             });
         }, {
-            threshold: 0.12,
-            rootMargin: '0px 0px -40px 0px'
+            // Mulai sedikit sebelum elemen benar-benar masuk layar, agar tidak "meletup" di tepi bawah
+            threshold: 0,
+            rootMargin: '0px 0px -8% 0px'
         });
         reveals.forEach((el) => revObs.observe(el));
     }
@@ -150,7 +151,52 @@ function initBackgroundVideos() {
     videos.forEach((v) => obs.observe(v));
 }
 
+/* ============ INTERAKSI KURSOR (desktop) ============
+   - Kartu .lift: sorotan cahaya mengikuti kursor (CSS memakai --mx/--my)
+   - [data-magnetic]: tombol sedikit "tertarik" ke kursor lalu memantul kembali */
+function initPointerFx() {
+    if (reduceMotion || !isDesktop) return;
+
+    document.addEventListener('pointermove', (e) => {
+        const card = e.target.closest?.('.lift');
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }, { passive: true });
+
+    document.querySelectorAll('[data-magnetic]').forEach((el) => {
+        const strength = Number(el.dataset.magnetic) || 0.3;
+        // Transisi CSS pada transform akan "melawan" GSAP; saat kursor masuk, sisakan transisi warna saja
+        // (tidak di awal, agar animasi .reveal elemen ini tetap berjalan)
+        el.addEventListener('pointerenter', () => {
+            el.style.transitionProperty = 'color, background-color, border-color, box-shadow, gap, opacity';
+        }, { once: true });
+        const xTo = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'power3.out' });
+        const yTo = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'power3.out' });
+        el.addEventListener('pointermove', (e) => {
+            const r = el.getBoundingClientRect();
+            xTo((e.clientX - (r.left + r.width / 2)) * strength);
+            yTo((e.clientY - (r.top + r.height / 2)) * strength);
+        });
+        el.addEventListener('pointerleave', () => {
+            gsap.to(el, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.35)', overwrite: true });
+        });
+    });
+}
+
+/* ============ GAMBAR LAZY: memudar masuk setelah selesai diunduh (bukan muncul tiba-tiba) ============ */
+function initImageFade() {
+    if (reduceMotion) return;
+    document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+        if (img.complete) return;
+        img.addEventListener('load', () => img.classList.add('img-in'), { once: true });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    initImageFade();
+    initPointerFx();
     initBackgroundVideos();
     initSmoothScroll();
     initScrollReveal();
@@ -208,7 +254,7 @@ function initTimedCards() {
     let order = range(data.length);
     let activeIdx = 0;
     let detailsEven = true, offsetTop = 200, offsetLeft = 700, clicks = 0;
-    const cardWidth = 200, cardHeight = 300, gap = 40, numberSize = 50, ease = 'sine.inOut';
+    const cardWidth = 200, cardHeight = 300, gap = 40, numberSize = 50, ease = 'power3.inOut';
 
     function fillDetails(di) {
         const a = detailsEven ? '#details-even' : '#details-odd';
@@ -219,7 +265,13 @@ function initTimedCards() {
         document.querySelector(`${a} .discover`).onclick = () => { window.location.href = data[di].href; };
     }
 
+    function updateProgress() {
+        const bar = document.querySelector('.tc-bar > span');
+        if (bar) gsap.to(bar, { scaleX: (activeIdx + 1) / data.length, duration: 0.8, ease: 'power3.out' });
+    }
+
     function updateArrows() {
+        updateProgress();
         const leftArrow = document.querySelector('.arrow-left');
         const rightArrow = document.querySelector('.arrow-right');
         if (leftArrow) {
@@ -263,7 +315,7 @@ function initTimedCards() {
         fillDetails(active);
         updateArrows();
         const d = 0.6;
-        gsap.to('.cover', { x: width + 400, delay: 0.5, ease });
+        gsap.to('.cover', { x: width + 400, delay: 0.3, duration: 1.1, ease: 'expo.inOut' });
         rest.forEach((i, index) => {
             gsap.to(getCard(i), { x: offsetLeft + index * (cardWidth + gap), zIndex: 30, ease, delay: d });
             gsap.to(getCardContent(i), { x: offsetLeft + index * (cardWidth + gap), zIndex: 40, ease, delay: d });
@@ -424,6 +476,13 @@ function initTimedCards() {
         if (activeIdx > 0) {
             advanceBackward(1);
         }
+    });
+
+    // Keyboard: panah kiri/kanan
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') advanceForward(1);
+        else if (e.key === 'ArrowLeft') advanceBackward(1);
+        else if (e.key === 'Enter' && document.activeElement === document.body) window.location.href = data[activeIdx].href;
     });
 
     // Preload gambar lalu init

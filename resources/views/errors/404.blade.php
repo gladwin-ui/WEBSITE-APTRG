@@ -12,7 +12,7 @@
                 Halaman yang kamu cari tidak ada atau sudah dipindahkan. Coba kembali ke beranda atau lihat divisi dan tim kami.
             </p>
             <div class="mt-10 flex flex-wrap gap-4">
-                <a href="{{ route('home') }}" class="nudge-link inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-semibold text-white transition-colors hover:bg-primary-dark">
+                <a data-magnetic="0.25" href="{{ route('home') }}" class="shine nudge-link inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-semibold text-white transition-colors hover:bg-primary-dark">
                     Kembali ke Beranda <span class="nudge">&rarr;</span>
                 </a>
                 <a href="{{ route('divisions.index') }}" class="inline-flex items-center rounded-full border border-white/25 bg-white/15 px-7 py-3.5 font-semibold text-white transition-colors hover:bg-white hover:text-ink">

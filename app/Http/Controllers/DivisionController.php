@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CompetitionTeam;
 use App\Models\Division;
 use App\Models\Member;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class DivisionController extends Controller
@@ -62,6 +64,31 @@ class DivisionController extends Controller
             ? $division->responsibilities
             : (json_decode($division->responsibilities, true) ?? []);
 
-        return view('divisions.show', compact('division', 'coordinator', 'members', 'responsibilities'));
+        // Anggota divisi diambil dari roster tim lomba (kolom 'division' roster = nama pendek divisi).
+        // Satu orang bisa ada di beberapa tim: digabung per nama, timnya dikumpulkan.
+        $koorName = $coordinator ? Str::lower($coordinator->name) : null;
+        $personnel = CompetitionTeam::orderBy('order')->get()
+            ->flatMap(fn (CompetitionTeam $t) => collect($t->roster ?? [])
+                ->filter(fn ($p) => Str::slug($p['division'] ?? '') === $division->slug)
+                ->map(fn ($p) => $p + ['team' => $t->team_name, 'team_slug' => $t->slug]))
+            ->groupBy('name')
+            ->map(function ($rows) use ($koorName) {
+                $p = $rows->first();
+                $p['teams'] = $rows->map(fn ($r) => ['name' => $r['team'], 'slug' => $r['team_slug']])->values();
+                // Nama koordinator di tabel pengurus kadang versi pendek ("Khulafa Arrasyid")
+                $p['is_coordinator'] = $koorName && str_contains(Str::lower($p['name']), $koorName);
+
+                return $p;
+            })
+            ->sortBy(fn ($p) => [$p['is_coordinator'] ? 0 : 1, empty($p['role']) ? 1 : 0])
+            ->values();
+
+        // Divisi lain untuk navigasi di akhir halaman; divisi berikutnya (berputar) jadi tautan utama
+        $all = Division::orderBy('order')->get();
+        $pos = $all->search(fn (Division $d) => $d->id === $division->id);
+        $next = $all[($pos + 1) % $all->count()];
+        $others = $all->reject(fn (Division $d) => $d->id === $division->id)->values();
+
+        return view('divisions.show', compact('division', 'coordinator', 'members', 'responsibilities', 'next', 'others', 'personnel'));
     }
 }

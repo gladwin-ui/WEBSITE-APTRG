@@ -27,7 +27,7 @@ class CompetitionTeamSeeder extends Seeder
                     'Endurance' => '12 menit',
                 ],
                 'roster' => [
-                    ['name' => 'Lalu Muhammad Albin Nafasya', 'role' => 'Ketua Tim Racing Plane', 'division' => 'Sistem', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2025', 'photo' => 'images/tim/rp/lalu.webp'],
+                    ['name' => 'Lalu Muh. Albin Nafasya', 'role' => 'Ketua Tim Racing Plane', 'division' => 'Sistem', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2025', 'photo' => 'images/tim/rp/lalu.webp'],
                     ['name' => 'Ninno Fathan A.R.', 'division' => 'Sistem', 'study_program' => 'S1 Teknik Telekomunikasi', 'batch' => '2024', 'photo' => 'images/tim/rp/ninno.webp'],
                     ['name' => 'Naufal Fadhilah Halimawan', 'division' => 'Mekanik', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2024', 'photo' => 'images/tim/rp/naufal.webp'],
                     ['name' => 'Hosea Fransiskus Sinambela', 'division' => 'Mekanik', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2024', 'photo' => 'images/tim/rp/hosea.webp'],
@@ -87,7 +87,7 @@ class CompetitionTeamSeeder extends Seeder
                     ['name' => 'Muhammad Khulafa Arrasyid', 'division' => 'Sistem', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2025', 'photo' => 'images/tim/lela/khulafa.webp'],
                     ['name' => 'Achmad Raffa Adhiyaksa', 'division' => 'GCS', 'study_program' => 'S1 Informatika', 'batch' => '2024', 'photo' => 'images/tim/lela/raffa.webp'],
                     ['name' => 'Muhamad Azriel Khoerudin', 'division' => 'GCS', 'study_program' => 'S1 Teknik Telekomunikasi', 'batch' => '2025', 'photo' => 'images/tim/lela/azriel.webp'],
-                    ['name' => 'Almer Zakie Anwary', 'division' => 'GCS', 'study_program' => 'S1 Teknik Telekomunikasi', 'batch' => '2024', 'photo' => 'images/tim/lela/almer.webp'],
+                    ['name' => 'Almer Zakie Anwary', 'division' => 'Non-Technical', 'study_program' => 'S1 Teknik Telekomunikasi', 'batch' => '2024', 'photo' => 'images/tim/lela/almer.webp'],
                 ],
                 'logo_path' => 'images/logo-strix.svg',
                 'image_path' => 'images/tim/strix.webp',

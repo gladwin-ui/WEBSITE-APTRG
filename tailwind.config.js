@@ -11,6 +11,13 @@ export default {
         sans:    ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'], // teks
         display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'ui-sans-serif', 'sans-serif'], // judul
       },
+      // Semua kelas transition* tanpa durasi/easing eksplisit ikut kurva halus ini (bawaan Tailwind 150ms terasa patah)
+      transitionDuration: { DEFAULT: '350ms' },
+      transitionTimingFunction: {
+        DEFAULT: 'cubic-bezier(.22,1,.36,1)',
+        out: 'cubic-bezier(.22,1,.36,1)',
+        'in-out': 'cubic-bezier(.65,0,.35,1)',
+      },
       colors: {
         primary: {
           DEFAULT: '#C1121F', // merah utama (button, aksen, heading bar)
