@@ -59,6 +59,7 @@ class CompetitionTeamSeeder extends Seeder
                     ['name' => 'Zieta Khania Putri', 'division' => 'Sistem', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2024', 'photo' => 'images/tim/fw/wafa.webp'],
                     ['name' => 'Deandre Sulthan Mangaraja Siregar', 'division' => 'Sistem', 'study_program' => 'S1 Teknik Elektro', 'batch' => '2025', 'photo' => 'images/tim/fw/deandre.webp'],
                     ['name' => 'Mirza Zulfadhli Amin', 'division' => 'GCS', 'study_program' => 'S1 Informatika', 'batch' => '2025', 'photo' => 'images/tim/fw/mirza.webp'],
+                    ['name' => 'Aditya Muhammad Iqbal', 'division' => 'GCS', 'study_program' => 'S1 Teknik Telekomunikasi', 'batch' => '2024', 'photo' => 'images/tim/fw/aditya.webp'],
                     ['name' => 'Wafa Nur Azizah', 'division' => 'Non-Technical', 'study_program' => 'S1 Desain Produk', 'batch' => '2025', 'photo' => 'images/tim/fw/zieta.webp'],
                 ],
                 'logo_path' => 'images/logo-bangau.svg',

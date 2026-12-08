@@ -52,7 +52,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
                 <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase"><span class="h-px w-8 bg-primary"></span>Sejarah</span>
-                <h2 class="reveal reveal-up d-1 mt-3 text-4xl sm:text-5xl font-bold text-ink leading-[1.05]">Sejarah &amp; Dedikasi APTRG</h2>
+                <h2 data-split class="mt-3 text-4xl sm:text-5xl font-bold text-ink leading-[1.05]">Sejarah &amp; Dedikasi APTRG</h2>
                 <div class="mt-8 space-y-5">
                     @foreach (explode("\n\n", $profile->about) as $p)
                         <p class="reveal reveal-up d-{{ min($loop->iteration + 1, 6) }} text-body leading-relaxed sm:text-[1.05rem]">{{ $p }}</p>
@@ -95,7 +95,7 @@
             <div class="lg:col-span-4">
                 <div class="lg:sticky lg:top-32">
                     <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase"><span class="h-px w-8 bg-primary"></span>Misi Kami</span>
-                    <h2 class="reveal reveal-up d-1 mt-3 text-4xl sm:text-5xl font-bold text-ink leading-[1.05]">Misi APTRG</h2>
+                    <h2 data-split class="mt-3 text-4xl sm:text-5xl font-bold text-ink leading-[1.05]">Misi APTRG</h2>
                 </div>
             </div>
             <ol class="lg:col-span-8 space-y-5">
@@ -115,7 +115,7 @@
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                 <div>
                     <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase"><span class="h-px w-8 bg-primary"></span>Riset</span>
-                    <h2 class="reveal reveal-up d-1 mt-3 text-4xl sm:text-5xl font-bold leading-[1.05]">Fokus Riset Utama</h2>
+                    <h2 data-split class="mt-3 text-4xl sm:text-5xl font-bold leading-[1.05]">Fokus Riset Utama</h2>
                 </div>
             </div>
 
@@ -138,7 +138,7 @@
     <section id="lokasi" class="py-24 bg-surface">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase"><span class="h-px w-8 bg-primary"></span>Hubungi Kami</span>
-            <h2 class="reveal reveal-up d-1 mt-3 text-4xl sm:text-5xl font-bold text-ink leading-[1.05]">Mari berkolaborasi.</h2>
+            <h2 data-split class="mt-3 text-4xl sm:text-5xl font-bold text-ink leading-[1.05]">Mari berkolaborasi.</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
                 @foreach ($contacts as $c)
                     <a href="{{ $c['href'] }}" @unless (str_starts_with($c['href'], 'mailto:')) target="_blank" rel="noopener noreferrer" @endunless

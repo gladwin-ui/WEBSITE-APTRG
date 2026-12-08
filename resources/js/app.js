@@ -27,16 +27,37 @@ async function initSmoothScroll() {
     window.lenis = lenis;
 }
 
+/* Bungkus tiap kata dalam masker; elemen di dalam judul (mis. <span class="text-primary">) tetap utuh */
+function splitWords(el) {
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    const wrap = (node) => {
+        [...node.childNodes].forEach((child) => {
+            if (child.nodeType === Node.ELEMENT_NODE) { wrap(child); return; }
+            if (child.nodeType !== Node.TEXT_NODE) return;
+            const frag = document.createDocumentFragment();
+            child.textContent.split(/(\s+)/).forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) { frag.append(' '); return; }
+                const outer = document.createElement('span');
+                outer.className = 'split-word';
+                outer.setAttribute('aria-hidden', 'true');
+                outer.append(Object.assign(document.createElement('span'), { textContent: part }));
+                frag.append(outer);
+            });
+            child.replaceWith(frag);
+        });
+    };
+    wrap(el);
+    return el.querySelectorAll('.split-word > span');
+}
+
 /* ============ EFEK GERAK BERBASIS SCROLL ============ */
 function initMotion() {
     if (reduceMotion) return;
 
-    // Judul per kata: <h1 data-split> — kata-kata naik bergantian saat terlihat
+    // Judul per kata: <h1 data-split> / <h2 data-split> — kata-kata naik bergantian dari balik masker saat terlihat
     document.querySelectorAll('[data-split]').forEach((el) => {
-        const text = el.textContent.trim();
-        el.setAttribute('aria-label', text);
-        el.innerHTML = text.split(/\s+/).map((w) => `<span class="split-word" aria-hidden="true"><span>${esc(w)}</span></span>`).join(' ');
-        gsap.from(el.querySelectorAll('.split-word > span'), {
+        gsap.from(splitWords(el), {
             yPercent: 110, duration: 1, ease: 'expo.out', stagger: 0.05,
             delay: Number(el.dataset.split) || 0,
             clearProps: 'transform',
@@ -83,8 +104,11 @@ function initScrollReveal() {
     const obs = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
             if (!e.isIntersecting) return;
-            e.target.classList.add('is-visible');
-            obs.unobserve(e.target);
+            // Carousel geser (HP): semua kartu ikut muncul bersama, agar kartu di luar layar
+            // tidak baru memudar/naik di tengah-tengah gesekan jari
+            const row = e.target.closest('.snap-row');
+            const group = row ? row.querySelectorAll('.reveal') : [e.target];
+            group.forEach((el) => { el.classList.add('is-visible'); obs.unobserve(el); });
         });
     }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
     reveals.forEach((el) => obs.observe(el));

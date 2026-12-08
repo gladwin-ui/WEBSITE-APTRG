@@ -53,7 +53,7 @@
     {{-- AJAKAN --}}
     <section class="bg-primary text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 flex flex-col md:flex-row items-center justify-between gap-6">
-            <h2 class="reveal reveal-up text-3xl sm:text-4xl font-bold">Siap terbang bersama kami?</h2>
+            <h2 data-split class="text-3xl sm:text-4xl font-bold">Siap terbang bersama kami?</h2>
             <a href="{{ route('divisions.index') }}" class="reveal reveal-up d-1 group inline-flex items-center gap-3 rounded-full bg-white pl-6 pr-2 py-2 font-semibold text-primary">
                 Jelajahi Divisi
                 <span class="grid h-9 w-9 place-items-center rounded-full bg-primary text-white"><span class="nudge">&rarr;</span></span>

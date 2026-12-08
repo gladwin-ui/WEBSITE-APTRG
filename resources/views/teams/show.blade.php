@@ -94,7 +94,7 @@
                     <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.25em] text-primary">
                         <span class="h-px w-8 bg-primary"></span> Personel
                     </span>
-                    <h2 class="reveal reveal-up d-1 mt-4 text-4xl sm:text-5xl font-bold leading-none">Anggota Tim <span class="text-primary">{{ $team->krti_division }}</span></h2>
+                    <h2 data-split class="mt-4 text-4xl sm:text-5xl font-bold leading-none">Anggota Tim <span class="text-primary">{{ $team->krti_division }}</span></h2>
                 </div>
 
                 {{-- Ketua: kartu fitur horizontal (foto kiri, panel gelap kanan) --}}
@@ -102,7 +102,7 @@
                     <article class="reveal reveal-up d-1 mb-6 sm:mb-8 grid overflow-hidden rounded-[2rem] bg-[#140304] shadow-2xl shadow-black/15 ring-1 ring-black/5 md:grid-cols-12">
                         <div class="relative aspect-[4/5] md:col-span-5 md:aspect-auto md:min-h-[30rem] overflow-hidden">
                             <img loading="lazy" decoding="async" src="{{ asset($lead['photo']) }}" alt="{{ $lead['name'] }}"
-                                 class="absolute inset-0 h-full w-full object-cover object-top">
+                                 class="settle absolute inset-0 h-full w-full object-cover object-top">
                             {{-- pudar halus ke panel gelap --}}
                             <div class="absolute inset-0 bg-gradient-to-t from-[#140304] via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-[#140304]"></div>
                         </div>
@@ -132,7 +132,7 @@
                 @endforeach
 
                 {{-- Anggota: grid rata, foto di atas & keterangan rapi di bawahnya --}}
-                <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 {{ $members->count() >= 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4' }}">
+                <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 {{ match (true) { $members->count() >= 6 => 'sm:grid-cols-3 lg:grid-cols-6', $members->count() === 5 => 'lg:grid-cols-5', default => 'lg:grid-cols-4' } }}">
                     @foreach ($members as $person)
                         <article class="reveal reveal-up d-{{ min($loop->iteration, 6) }} group">
                             <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#1a0306] ring-1 ring-black/5">

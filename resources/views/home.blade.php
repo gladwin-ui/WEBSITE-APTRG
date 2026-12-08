@@ -50,7 +50,7 @@
                 <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase">
                     <span class="h-px w-8 bg-primary"></span> Tentang Kami
                 </span>
-                <h2 class="reveal reveal-up d-1 mt-4 text-5xl sm:text-6xl font-bold leading-[0.95]">Tentang APTRG</h2>
+                <h2 data-split class="mt-4 text-5xl sm:text-6xl font-bold leading-[0.95]">Tentang APTRG</h2>
                 <p class="reveal reveal-up d-2 mt-8 text-lg leading-relaxed text-ink/80">
                     {{ Str::before($profile?->about ?? '', "\n\n") }}
                 </p>
@@ -75,7 +75,7 @@
                     <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase">
                         <span class="h-px w-8 bg-primary"></span> Divisi
                     </span>
-                    <h2 class="reveal reveal-up d-1 mt-3 text-4xl sm:text-5xl font-bold leading-none">Divisi Laboratorium</h2>
+                    <h2 data-split class="mt-3 text-4xl sm:text-5xl font-bold leading-none">Divisi Laboratorium</h2>
                 </div>
                 <a href="{{ route('divisions.index') }}" class="reveal reveal-up link-line w-fit text-sm font-semibold text-white/80 hover:text-white">Lihat semua divisi</a>
             </div>
@@ -110,7 +110,7 @@
                     <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-primary uppercase">
                         <span class="h-px w-8 bg-primary"></span> Tim Lomba
                     </span>
-                    <h2 class="reveal reveal-up d-1 mt-3 text-4xl sm:text-5xl font-bold leading-none">Tim Kontes Robot Terbang</h2>
+                    <h2 data-split class="mt-3 text-4xl sm:text-5xl font-bold leading-none">Tim Kontes Robot Terbang</h2>
                 </div>
                 <a href="{{ route('teams.index') }}" class="reveal reveal-up link-line w-fit text-sm font-semibold text-primary">Lihat semua tim</a>
             </div>
@@ -150,7 +150,7 @@
                     <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-white/80 uppercase">
                         <span class="h-px w-8 bg-white"></span> Prestasi
                     </span>
-                    <h2 class="reveal reveal-up d-1 mt-3 text-4xl sm:text-5xl font-bold leading-none">Prestasi Terbaru</h2>
+                    <h2 data-split class="mt-3 text-4xl sm:text-5xl font-bold leading-none">Prestasi Terbaru</h2>
                 </div>
                 <a href="{{ route('achievements.index') }}" class="reveal reveal-up link-line w-fit text-sm font-semibold text-white/85 hover:text-white">Lihat semua prestasi</a>
             </div>
@@ -181,7 +181,7 @@
         <div class="absolute inset-0 bg-black/50"></div>
 
         <div class="relative z-10 mx-auto max-w-3xl px-6 sm:px-8 w-full text-center">
-            <h2 class="reveal reveal-up text-3xl sm:text-5xl md:text-6xl font-bold leading-[1.05]">Fight Together, Win Together, Yes We Can</h2>
+            <h2 data-split class="text-3xl sm:text-5xl md:text-6xl font-bold leading-[1.05]">Fight Together, Win Together, Yes We Can</h2>
             <p class="reveal reveal-up d-1 mx-auto mt-6 max-w-2xl text-white/85 text-sm sm:text-base leading-relaxed">
                 Dari riset di laboratorium hingga arena Kontes Robot Terbang Indonesia.
             </p>

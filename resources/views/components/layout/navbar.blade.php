@@ -9,13 +9,24 @@
     ];
 @endphp
 
-{{-- Navbar kapsul melayang; menggelap saat halaman di-scroll --}}
-<nav x-data="{ open: false, scrolled: window.scrollY > 40 }"
+{{-- Navbar kapsul melayang; menggelap saat halaman di-scroll, menyingkir saat scroll ke bawah & kembali saat scroll ke atas --}}
+<nav x-data="{
+        open: false, scrolled: window.scrollY > 40, hidden: false, lastY: window.scrollY,
+        onScroll() {
+            const y = window.scrollY;
+            this.scrolled = y > 40;
+            if (Math.abs(y - this.lastY) < 8) return;
+            this.hidden = !this.open && y > 160 && y > this.lastY;
+            this.lastY = y;
+        },
+     }"
      x-init="$watch('open', v => { document.documentElement.style.overflow = v ? 'hidden' : ''; v ? window.lenis?.stop() : window.lenis?.start() })"
-     @scroll.window.throttle.100ms="scrolled = window.scrollY > 40"
+     @scroll.window.throttle.100ms="onScroll()"
+     @focusin="hidden = false"
      @resize.window.debounce.200ms="if (window.innerWidth >= 1024) open = false"
      @keydown.escape.window="open = false"
-     class="fixed inset-x-0 top-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4">
+     :class="hidden && '-translate-y-[130%]'"
+     class="fixed inset-x-0 top-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none">
     <div class="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border pl-3 pr-2 transition-[background-color,border-color,box-shadow] duration-300"
          :class="scrolled || open
             ? 'bg-black/90 border-white/10 shadow-[0_10px_30px_-12px_rgba(0,0,0,.6)]'

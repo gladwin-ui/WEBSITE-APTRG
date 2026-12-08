@@ -77,7 +77,7 @@
     <div class="grid gap-10 lg:grid-cols-12">
         <div class="lg:col-span-4">
             <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.25em] text-primary"><span class="h-px w-8 bg-primary"></span>Tentang</span>
-            <h2 class="reveal reveal-up d-1 mt-3 text-3xl font-bold text-ink sm:text-4xl">Apa yang kami kerjakan</h2>
+            <h2 data-split class="mt-3 text-3xl font-bold text-ink sm:text-4xl">Apa yang kami kerjakan</h2>
         </div>
         <p class="reveal reveal-up d-2 text-lg leading-relaxed text-ink sm:text-2xl sm:leading-snug lg:col-span-8">{{ $division->description }}</p>
     </div>
@@ -86,7 +86,7 @@
 {{-- ============ 4. TANGGUNG JAWAB ============ --}}
 <section class="relative mx-auto max-w-6xl px-6 pt-20">
     <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.25em] text-primary"><span class="h-px w-8 bg-primary"></span>Tanggung Jawab</span>
-    <h2 class="reveal reveal-up d-1 mt-3 text-3xl font-bold text-ink sm:text-4xl">Fokus kerja divisi</h2>
+    <h2 data-split class="mt-3 text-3xl font-bold text-ink sm:text-4xl">Fokus kerja divisi</h2>
 
     <div class="mt-10 grid gap-4 sm:grid-cols-2 {{ count($responsibilities) % 3 === 0 ? 'lg:grid-cols-3' : '' }}">
         @foreach ($responsibilities as $item)
@@ -104,7 +104,7 @@
 @if ($personnel->isNotEmpty())
 <section class="relative mx-auto max-w-6xl px-6 pt-20">
     <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.25em] text-primary"><span class="h-px w-8 bg-primary"></span>Anggota</span>
-    <h2 class="reveal reveal-up d-1 mt-3 text-3xl font-bold text-ink sm:text-4xl">Anggota divisi</h2>
+    <h2 data-split class="mt-3 text-3xl font-bold text-ink sm:text-4xl">Anggota divisi</h2>
 
     <div class="mt-10 flex flex-wrap justify-center gap-x-4 gap-y-10 sm:gap-x-6">
         @foreach ($personnel as $person)
@@ -124,7 +124,7 @@
 {{-- ============ 6. GALERI ============ --}}
 <section class="relative mx-auto max-w-6xl px-6 py-20">
     <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.25em] text-primary"><span class="h-px w-8 bg-primary"></span>Dokumentasi</span>
-    <h2 class="reveal reveal-up d-1 mt-3 text-3xl font-bold text-ink sm:text-4xl">Dokumentasi &amp; Kegiatan</h2>
+    <h2 data-split class="mt-3 text-3xl font-bold text-ink sm:text-4xl">Dokumentasi &amp; Kegiatan</h2>
 
     <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3 md:grid-rows-2">
         <figure class="reveal reveal-clip relative h-72 overflow-hidden rounded-2xl md:col-span-2 md:row-span-2 md:h-[30rem]">
@@ -148,7 +148,7 @@
     <div class="relative mx-auto max-w-6xl px-6 py-20">
         <span class="reveal reveal-up inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.25em] text-white/60"><span class="h-px w-8 bg-primary"></span>Divisi Berikutnya</span>
         <a href="{{ route('divisions.show', $next->slug) }}" class="group mt-4 flex flex-wrap items-center justify-between gap-6">
-            <h2 class="reveal reveal-up d-1 text-4xl font-bold transition-colors duration-300 group-hover:text-primary sm:text-6xl lg:text-7xl">{{ $next->name }}</h2>
+            <h2 data-split class="text-4xl font-bold transition-colors duration-300 group-hover:text-primary sm:text-6xl lg:text-7xl">{{ $next->name }}</h2>
             <span class="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-primary text-white transition-colors duration-300 group-hover:bg-primary-dark sm:h-24 sm:w-24">
                 <svg class="nudge h-8 w-8" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
             </span>
