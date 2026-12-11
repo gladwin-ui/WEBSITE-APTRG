@@ -71,7 +71,7 @@ class DivisionController extends Controller
             ->filter(fn ($p) => Str::slug($p['division'] ?? '') === $division->slug)
             ->unique('name');
 
-        // Nama koordinator di tabel pengurus kadang versi pendek ("Khulafa Arrasyid"), jadi dicocokkan dengan "mengandung"
+        // Nama koordinator di tabel pengurus kadang versi pendek ("Azriel Khoerudin"), jadi dicocokkan dengan "mengandung"
         $koorName = $coordinator ? Str::lower($coordinator->name) : null;
         [$koorRows, $personnel] = $roster->partition(fn ($p) => $koorName && str_contains(Str::lower($p['name']), $koorName));
         $personnel = $personnel->values();

@@ -121,14 +121,14 @@ class MemberSeeder extends Seeder
         ]);
 
         Member::create([
-            'name' => 'Khulafa Arrasyid',
+            'name' => 'Ninno Fathan A.R.',
             'position' => 'Koordinator Divisi Sistem',
             'level' => 4,
             'parent_id' => $kapten->id, // Koordinator langsung di bawah Kapten
             'division_id' => $divSistem?->id,
-            'study_program' => 'S1 Teknik Elektro',
-            'batch' => '2025',
-            'photo_path' => 'images/pengurus/khulafa.webp',
+            'study_program' => 'S1 Teknik Telekomunikasi',
+            'batch' => '2024',
+            'photo_path' => 'images/pengurus/ninno.webp',
             'order' => 2,
         ]);
 
