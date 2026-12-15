@@ -19,5 +19,6 @@ Route::get('/tim-krti', [CompetitionTeamController::class, 'index'])->name('team
 Route::get('/tim-krti/{slug}', [CompetitionTeamController::class, 'show'])->name('teams.show');
 
 Route::get('/prestasi', [AchievementController::class, 'index'])->name('achievements.index');
+Route::view('/layanan', 'services')->name('services');
 Route::get('/struktur', [StructureController::class, 'index'])->name('structure');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');

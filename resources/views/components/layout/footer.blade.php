@@ -53,6 +53,10 @@
                         <dd><a href="mailto:aptrg@telkomuniversity.ac.id" class="hover:text-primary transition-colors">aptrg@telkomuniversity.ac.id</a></dd>
                     </div>
                     <div>
+                        <dt class="text-[10px] uppercase text-white/40 font-bold mb-0.5">WhatsApp ({{ config('aptrg.contact_name') }})</dt>
+                        <dd><a href="https://wa.me/{{ config('aptrg.contact_whatsapp') }}" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">{{ config('aptrg.contact_whatsapp_display') }}</a></dd>
+                    </div>
+                    <div>
                         <dt class="text-[10px] uppercase text-white/40 font-bold mb-0.5">Lokasi</dt>
                         <dd>Gedung FTE Lt. 3, Telkom University</dd>
                     </div>
@@ -69,6 +73,7 @@
                     <a href="{{ route('teams.index') }}" class="hover:text-primary transition-colors">Tim Lomba</a>
                     <a href="{{ route('achievements.index') }}" class="hover:text-primary transition-colors">Prestasi</a>
                     <a href="{{ route('structure') }}" class="hover:text-primary transition-colors">Struktur</a>
+                    <a href="{{ route('services') }}" class="hover:text-primary transition-colors">Layanan</a>
                 </div>
             </div>
 

@@ -6,6 +6,7 @@
         ['name' => 'Tim Lomba', 'route' => 'teams.index', 'active' => request()->routeIs('teams.*')],
         ['name' => 'Prestasi', 'route' => 'achievements.index', 'active' => request()->routeIs('achievements.*')],
         ['name' => 'Struktur', 'route' => 'structure', 'active' => request()->routeIs('structure')],
+        ['name' => 'Layanan', 'route' => 'services', 'active' => request()->routeIs('services')],
     ];
 @endphp
 
