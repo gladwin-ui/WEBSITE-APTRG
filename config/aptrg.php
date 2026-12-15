@@ -6,6 +6,5 @@ return [
     'contact_whatsapp' => '628997524834',
     'contact_whatsapp_display' => '0899‑7524‑834',
 
-    'join_form_url' => 'https://docs.google.com/forms/d/e/1FAIpQLSeHF4TJGj6twKpwMjkFiEOs4LbQkL16UxDZbb2_J_kTSGhUBA/viewform?usp=sharing&ouid=106865411475890637768',
     'instagram_url' => 'https://www.instagram.com/aptrg/',
 ];
